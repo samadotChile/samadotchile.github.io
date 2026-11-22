@@ -3,1258 +3,1027 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samadot — Casa inteligente sin mensualidades en la Región del Maule</title>
-<meta name="description" content="Domótica para el hogar en la Región del Maule. Luces que se prenden solas, sensores que te avisan al celular y cámaras sin mensualidad. Pagas una vez, sin contrato.">
+<title>Samadot — Tu casa inteligente, sin mensualidades · Región del Maule</title>
+<meta name="description" content="Domótica para tu casa o tu negocio en la Región del Maule: luces que se prenden solas, avisos al celular si hay una fuga o se abre la puerta, y cámaras sin mensualidad. Pagas una sola vez y sin contrato.">
 <link rel="canonical" href="https://samadot.cl/">
-<meta name="theme-color" content="#0B1120">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samadot">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://samadot.cl/">
-<meta property="og:title" content="Samadot — Casa inteligente sin mensualidades en la Región del Maule">
-<meta property="og:description" content="Domótica para el hogar en la Región del Maule. Luces que se prenden solas, sensores que te avisan al celular y cámaras sin mensualidad. Pagas una vez, sin contrato.">
-<meta property="og:image" content="https://samadot.cl/og-2026-08.png">
+<meta property="og:title" content="Samadot — Tu casa inteligente, sin mensualidades · Región del Maule">
+<meta property="og:description" content="Domótica para tu casa o tu negocio en la Región del Maule: luces que se prenden solas, avisos al celular si hay una fuga o se abre la puerta, y cámaras sin mensualidad. Pagas una sola vez y sin contrato.">
+<meta property="og:image" content="https://samadot.cl/og-2026-11.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Samadot — casa inteligente en la Región del Maule">
+<meta property="og:image:alt" content="Samadot — domótica para tu casa y tu negocio en la Región del Maule">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Samadot — Casa inteligente sin mensualidades en la Región del Maule">
-<meta name="twitter:description" content="Domótica para el hogar en la Región del Maule. Luces que se prenden solas, sensores que te avisan al celular y cámaras sin mensualidad. Pagas una vez, sin contrato.">
-<meta name="twitter:image" content="https://samadot.cl/og-2026-08.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230F172A'/%3E%3Ccircle cx='16' cy='19' r='2.6' fill='%23E07B39'/%3E%3Cpath d='M9 15 Q16 8 23 15 M12 18 Q16 14 20 18' stroke='%23E07B39' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fuentes/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fuentes/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:title" content="Samadot — Tu casa inteligente, sin mensualidades · Región del Maule">
+<meta name="twitter:description" content="Domótica para tu casa o tu negocio en la Región del Maule: luces que se prenden solas, avisos al celular si hay una fuga o se abre la puerta, y cámaras sin mensualidad. Pagas una sola vez y sin contrato.">
+<meta name="twitter:image" content="https://samadot.cl/og-2026-11.png">
+<meta name="theme-color" content="#F3EEE5">
+<link rel="icon" href="img/logo-perro.svg" type="image/svg+xml">
 <style>
-/* Letras alojadas en la propia web (13-11-2026): antes venían de Google Fonts y frenaban ~1,5 s
-   la carga en celular (Lighthouse). Son fuentes variables, subconjunto latin (incluye á, ñ, ¿, ¡). */
-@font-face { font-family: 'Red Hat Display'; font-style: normal; font-weight: 500 800; font-display: swap;
-  src: url(fuentes/red-hat-display.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Red Hat Text'; font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url(fuentes/red-hat-text.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-
-/* Propuesta v2: contenido para público no técnico + carrusel, animaciones y simulador.
-   Colores de marca tomados del Panel Samadot (azul noche + cobre). */
-:root {
-  --noche: #0B1120; --noche-2: #16213A; --noche-3: #1C2740;
-  --crema: #F7F3EC; --blanco: #FFFFFF;
-  --ink: #16213A; --ink-2: #4A5672; --linea: #E4DCCD;
-  --cobre: #E07B39; --cobre-claro: #E8894A; --cobre-suave: #FBEADD;
-  --wa: #1FA855; --ok: #43BE8B; --alerta: #DC4B36; --aviso: #EFC552;
-  --r: 16px;
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(fuentes/newsreader-italic-web.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--crema); color: var(--ink);
-  font: 17px/1.6 'Inter', 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, .marca { font-family: 'Sora', 'Inter', sans-serif; line-height: 1.2; margin: 0; }
-p { margin: 0; }
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(fuentes/newsreader-normal-web.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fuentes/instrument-sans-web.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --papel: #F3EEE5;
+  --papel-2: #EAE3D6;
+  --blanco: #FFFDF9;
+  --tinta: #18202F;
+  --tinta-2: #4B5466;
+  --linea: #D5CBBA;
+  --cobre: #B4561C;      /* acentos grandes (cursivas de titulares) */
+  --cobre-t: #96431A;    /* texto chico en cobre: AA sobre papel */
+  --cobre-c: #E59460;    /* cobre sobre fondo tinta */
+  --salvia: #5E7A6B;
+  --crema-osc: #EDE6DA;  /* texto sobre tinta */
+  --crema-osc-2: #B8B1A5;
+  --wa: #157A3B;
+  --wa-h: #0F6430;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --g: clamp(20px, 5vw, 56px);
+  --max: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 18px/1.6 var(--sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; }
+img, video { height: auto; }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-section { padding: 80px 0; }
-.kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--cobre); margin-bottom: 10px; }
-h2 { font-size: clamp(27px, 3.6vw, 38px); margin-bottom: 12px; }
-.bajada { color: var(--ink-2); max-width: 640px; margin-bottom: 36px; font-size: 18px; }
-.centro { text-align: center; } .centro .bajada { margin-left: auto; margin-right: auto; }
+p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  margin: 0;
+  text-wrap: balance;
+}
+:focus-visible { outline: 3px solid var(--cobre); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--g); }
+
+.kicker {
+  font: 600 15px/1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cobre-t);
+}
+.kicker .num { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 19px; margin-right: 0.35em; }
 
 /* ---------- botones ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
-  padding: 0 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px;
-  border: 0; cursor: pointer; font-family: inherit; transition: transform .15s, box-shadow .15s; }
-.btn:hover { transform: translateY(-2px); }
-.btn svg { width: 22px; height: 22px; }
-.btn-wa { background: var(--wa); color: #fff; box-shadow: 0 8px 20px rgba(31,168,85,.3); }
-.btn-sec { background: transparent; border: 2px solid currentColor; color: inherit; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 54px; padding: 0 1.5em;
+  border-radius: 4px;
+  font: 600 18px/1.1 var(--sans);
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: var(--wa-h); }
+.btn-linea { border: 1.5px solid currentColor; color: var(--tinta); }
+.btn-linea:hover { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* ---------- navegación ---------- */
-nav { position: sticky; top: 0; z-index: 40; background: rgba(11,17,32,.94); backdrop-filter: blur(8px); color: #fff; }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .04em; }
-.marca svg { width: 38px; height: 38px; }
-.menu { display: flex; gap: 24px; align-items: center; font-size: 15px; }
-.menu a { text-decoration: none; opacity: .85; }
-.menu a:hover { opacity: 1; }
-.menu .btn { min-height: 42px; padding: 0 18px; font-size: 15px; opacity: 1; box-shadow: none; }
+/* ---------- cabecera ---------- */
+.cabecera { border-bottom: 1px solid var(--linea); }
+.cabecera .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+/* el logo: el perro + SAMADOT (como en el video y el panel) */
+.perro { display: block; flex: none; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
+.marca .perro { width: 48px; height: 46px; }
+.marca b, .pie-pagina b { font: 700 21px/1 var(--sans); letter-spacing: 0.12em; }
+.marca b i, .pie-pagina b i { color: var(--cobre); font-style: normal; }
+.marca span { font-size: 15px; color: var(--tinta-2); padding-left: 14px; margin-left: 4px; border-left: 1px solid var(--linea); }
+@media (max-width: 399px) {
+  .marca { gap: 8px; }
+  .marca .perro { width: 40px; height: 38px; }
+  .marca b { font-size: 18px; letter-spacing: 0.1em; }
+}
+.nav { display: none; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: 17px; color: var(--tinta-2); }
+.nav a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.cabecera .btn { min-height: 46px; padding: 0 1.1em; font-size: 17px; }
+@media (max-width: 599px) {
+  .marca span { display: none; }
+  .cabecera .btn .largo { display: none; }
+}
+@media (min-width: 1000px) {
+  .nav { display: flex; gap: 4px; margin-left: auto; }
+}
 
 /* ---------- portada ---------- */
-.hero { background: radial-gradient(1200px 500px at 85% 20%, #22304F 0%, transparent 60%), var(--noche);
-  color: #F2F5FA; padding: 64px 0 90px; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-.hero .zona { color: var(--cobre-claro); }
-.hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -.01em; }
-.hero h1 em { font-style: normal; color: var(--cobre-claro); }
-.hero .lead { font-size: 20px; margin: 20px 0 30px; max-width: 580px; color: #C9D2E3; }
-.hero .lead b { color: #fff; }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.plazos { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; font-size: 15px; color: #C9D2E3; }
-.plazos span::before { content: "✓ "; color: var(--cobre-claro); font-weight: 700; }
+.portada { padding: clamp(36px, 6vw, 84px) 0 clamp(52px, 7vw, 104px); }
+.portada .wrap { display: grid; gap: 44px; }
+.portada h1 {
+  font-size: clamp(46px, 7.2vw, 100px);
+  line-height: 0.97;
+  letter-spacing: -0.025em;
+  margin: 18px 0 26px;
+}
+.portada h1 em { font-style: italic; color: var(--cobre); font-weight: 400; }
+.bajada { font-size: clamp(19px, 1.55vw, 21px); color: var(--tinta-2); max-width: 32em; margin-bottom: 32px; }
+.tranquilo { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 6px; font-size: 16px; color: var(--tinta-2); }
+.tranquilo li { display: flex; gap: 10px; align-items: baseline; }
+.tranquilo li::before { content: ""; width: 14px; height: 1.5px; background: var(--cobre); flex: none; transform: translateY(-4px); }
 
-/* teléfono animado de la portada */
-.tel-hero { justify-self: center; position: relative; width: 290px; }
-.tel { width: 290px; height: 580px; border-radius: 44px; background: #05080F; padding: 12px;
-  box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 0 0 2px #2A3550; position: relative; }
-.tel .pantalla { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; position: relative;
-  background: linear-gradient(160deg, #1B2A4A, #0B1120 70%); }
-.tel .isla { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; background: #000; border-radius: 20px; z-index: 3; }
-.tel .hora { text-align: center; color: #fff; margin-top: 64px; font: 700 58px/1 'Sora', sans-serif; }
-.tel .fecha { text-align: center; color: #AFC0DC; font-size: 15px; margin-top: 6px; }
-.notifs { position: absolute; left: 12px; right: 12px; top: 190px; display: grid; gap: 10px; }
-.notif { background: rgba(255,255,255,.93); color: #16213A; border-radius: 18px; padding: 12px 14px;
-  display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.35;
-  box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: entra .5s cubic-bezier(.2,.9,.3,1.3) both; }
-.notif .ic { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; background: var(--noche-2); }
-.notif b { display: block; font-size: 14px; }
-.notif small { color: #6B7690; font-size: 12px; }
-@keyframes entra { from { opacity: 0; transform: translateY(-24px) scale(.96); } to { opacity: 1; transform: none; } }
-.tel-hero .halo { position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, rgba(232,137,74,.25), transparent 65%); z-index: -1; animation: respira 4s ease-in-out infinite; }
-@keyframes respira { 50% { transform: scale(1.08); opacity: .7; } }
+.portada figure { margin: 0; position: relative; }
+.portada figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.portada figcaption {
+  margin-top: 14px; font: italic 400 17px/1.4 var(--serif); color: var(--tinta-2);
+  display: flex; gap: 12px; align-items: baseline;
+}
+.portada figcaption::before { content: ""; width: 28px; height: 1px; background: var(--tinta-2); flex: none; transform: translateY(-5px); }
 
-/* ---------- carrusel ---------- */
-.carrusel { position: relative; }
-.pista { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  padding: 6px 4px 18px; scrollbar-width: none; }
-.pista::-webkit-scrollbar { display: none; }
-.slide { flex: 0 0 min(100%, 860px); scroll-snap-align: center; background: var(--blanco); border-radius: 24px;
-  display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; box-shadow: 0 2px 0 var(--linea), 0 20px 40px rgba(22,33,58,.08); min-height: 340px; }
-.slide .ilus { background: var(--noche-2); display: grid; place-items: center; padding: 24px; position: relative; overflow: hidden; }
-.slide .ilus svg { width: 100%; max-width: 300px; height: auto; }
-.slide .txt { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-.slide .prob { font-size: 15px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; }
-.slide h3 { font-size: clamp(22px, 2.6vw, 28px); }
-.slide .sol { display: flex; gap: 12px; align-items: flex-start; background: var(--cobre-suave); border-radius: 14px; padding: 14px 16px; font-size: 17px; }
-.slide .sol::before { content: "✓"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--cobre); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
-.controles { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; }
-.flecha { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--ink); background: var(--blanco); color: var(--ink);
-  font-size: 22px; cursor: pointer; display: grid; place-items: center; transition: background .15s, color .15s; }
-.flecha:hover { background: var(--ink); color: #fff; }
-.flecha:disabled { opacity: .3; cursor: default; background: var(--blanco); color: var(--ink); }
-/* Puntos: se ven de 12 px, pero la zona que se toca mide 24 px (Lighthouse, 13-11) */
-.puntos { display: flex; gap: 0; }
-.puntos button { position: relative; width: 24px; height: 24px; border: 0; background: none; cursor: pointer; padding: 0; transition: width .25s; }
-.puntos button::before { content: ""; position: absolute; inset: 6px; border-radius: 999px; background: #CFC6B5; transition: background .25s; }
-.puntos button.on { width: 46px; }
-.puntos button.on::before { background: var(--cobre); }
-.contador { font-size: 15px; color: var(--ink-2); min-width: 54px; text-align: center; }
+.portada .aviso { position: absolute; left: 14px; right: 14px; bottom: 58px; max-width: 340px; }
 
-/* animaciones dentro de las ilustraciones */
-.parpadea { animation: parpadea 2.4s ease-in-out infinite; }
-@keyframes parpadea { 0%,45% { opacity: 1; } 50%,95% { opacity: .15; } 100% { opacity: 1; } }
-.gota { animation: gota 1.8s ease-in infinite; }
-@keyframes gota { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
-.onda { transform-origin: center; transform-box: fill-box; animation: onda 2s ease-out infinite; }
-.onda.d2 { animation-delay: .6s; } .onda.d3 { animation-delay: 1.2s; }
-@keyframes onda { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
-.vibra { transform-origin: center; transform-box: fill-box; animation: vibra 2.4s ease-in-out infinite; }
-@keyframes vibra { 0%,70%,100% { transform: rotate(0); } 74% { transform: rotate(-6deg); } 78% { transform: rotate(6deg); } 82% { transform: rotate(-4deg); } 86% { transform: rotate(4deg); } }
-.brilla { animation: brilla 3s ease-in-out infinite; }
-@keyframes brilla { 0%,30% { opacity: 0; } 45%,85% { opacity: 1; } 100% { opacity: 0; } }
+@media (min-width: 920px) {
+  /* minmax(0, …): el reparto no depende de la palabra más larga del título, así la foto
+     no salta cuando llega la letra cursiva («mensualidades» cambia de ancho) */
+  .portada .wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 72px; align-items: end; }
+  .portada .aviso { left: -64px; right: auto; bottom: 84px; width: 330px; }
+}
 
-/* ---------- cómo funciona (animación) ---------- */
-.flujo { background: var(--noche); color: #EEF2F8; }
-.flujo h2 { color: #fff; } .flujo .bajada { color: #AFC0DC; }
-.cadena { display: grid; grid-template-columns: 1fr 120px 1fr 120px 1fr; align-items: center; gap: 0; margin-top: 20px; }
-.eslabon { text-align: center; }
-.eslabon .circ { width: 128px; height: 128px; border-radius: 50%; margin: 0 auto 18px; background: var(--noche-3);
-  display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 2px #2A3A5E; }
-.eslabon .circ svg { width: 60px; height: 60px; color: var(--cobre-claro); }
-.eslabon.activo .circ { box-shadow: inset 0 0 0 3px var(--cobre-claro), 0 0 0 10px rgba(232,137,74,.15); }
-.eslabon h3 { font-size: 20px; color: #fff; margin-bottom: 6px; }
-.eslabon p { color: #AFC0DC; font-size: 16px; max-width: 260px; margin: 0 auto; }
-.cable { height: 4px; background: #2A3A5E; border-radius: 4px; position: relative; overflow: visible; margin-bottom: 90px; }
-.cable i { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--cobre-claro);
-  transform: translate(-50%, -50%); box-shadow: 0 0 16px var(--cobre-claro); opacity: 0; }
-.cable.va i { animation: viaja .9s ease-in-out forwards; }
-@keyframes viaja { 0% { left: 0; opacity: 1; } 100% { left: 100%; opacity: 1; } }
-.flujo .nota-flujo { text-align: center; margin-top: 40px; color: #AFC0DC; font-size: 16px; }
-.flujo .nota-flujo b { color: #fff; }
+/* ---------- aviso (como lo manda el panel) ---------- */
+.aviso {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--blanco);
+  border: 1px solid rgba(24, 32, 47, 0.08);
+  border-radius: 16px;
+  padding: 13px 15px 13px 13px;
+  box-shadow: 0 1px 1px rgba(24, 32, 47, 0.05), 0 14px 32px -16px rgba(24, 32, 47, 0.38);
+  font-size: 16px; line-height: 1.35;
+  color: var(--tinta);
+}
+.aviso .app { width: 32px; height: 32px; border-radius: 9px; background: var(--tinta); display: grid; place-items: center; flex: none; margin-top: 1px; }
+.aviso .app svg { width: 16px; height: 16px; }
+.aviso .cuerpo { min-width: 0; }
+.aviso .meta { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--tinta-2); margin-bottom: 2px; }
+.aviso .meta b { font-weight: 600; color: var(--tinta); letter-spacing: .01em; }
+.aviso p { font-size: 16px; }
+
+/* ---------- filete ---------- */
+.filete { border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+.filete ul {
+  list-style: none; margin: 0 auto; padding: 14px var(--g);
+  max-width: var(--max);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0;
+  font: 500 17px/1.6 var(--sans); font-variant-caps: all-small-caps; letter-spacing: 0.09em;
+}
+.filete li { white-space: nowrap; }
+.filete li + li::before { content: "·"; color: var(--cobre); margin: 0 14px; font-weight: 700; }
+@media (max-width: 699px) {
+  .filete ul { justify-content: flex-start; gap: 2px 22px; }
+  .filete li::before, .filete li + li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--cobre); margin: 0 10px 2px 0; vertical-align: middle; }
+}
+
+/* ---------- secciones ---------- */
+.seccion { padding: clamp(68px, 9vw, 128px) 0; }
+.cab { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 68px); max-width: 820px; }
+.cab h2 { font-size: clamp(36px, 4.8vw, 64px); }
+.cab h2 em { font-style: italic; color: var(--cobre); }
+.cab .entrada { font-size: clamp(19px, 1.5vw, 21px); color: var(--tinta-2); max-width: 36em; }
+
+/* ---------- un día: el video, en grande ---------- */
+.escenario {
+  background: var(--tinta);
+  color: var(--crema-osc);
+  padding: clamp(52px, 7vw, 104px) 0;
+  overflow: hidden;
+}
+.escenario .wrap {
+  display: grid;
+  grid-template-areas: "cab" "video" "resto";
+  gap: 26px;
+}
+.esc-cab { grid-area: cab; display: grid; gap: 12px; }
+.escenario .kicker { color: var(--cobre-c); }
+.escenario h2 { font-size: clamp(38px, 5.2vw, 74px); color: #fff; }
+.escenario h2 em { font-style: italic; color: var(--cobre-c); }
+.esc-resto { grid-area: resto; display: grid; gap: 20px; justify-items: start; max-width: 30em; }
+.esc-resto p { color: var(--crema-osc-2); font-size: clamp(18px, 1.5vw, 21px); }
+.esc-video {
+  grid-area: video;
+  justify-self: center;
+  position: relative;
+  /* que el video entero quepa en la pantalla, con los botones abajo */
+  width: min(100%, calc((100vh - 170px) * 9 / 16));
+  width: min(100%, calc((100svh - 170px) * 9 / 16));
+  min-width: 260px;
+}
+.esc-video::before {          /* la luz cálida de la entrada, detrás del video */
+  content: ""; position: absolute; inset: -16% -45%;
+  background: radial-gradient(closest-side, rgba(229, 148, 96, 0.20), rgba(229, 148, 96, 0) 72%);
+  pointer-events: none;
+}
+.pantalla {
+  position: relative;
+  border-radius: 22px; overflow: hidden;
+  background: #0b0f17;
+  box-shadow: 0 0 0 1px rgba(237, 230, 218, 0.12), 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+}
+.pantalla video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.pantalla.con-js video { cursor: pointer; }
+.play-grande {
+  position: absolute; inset: 0; margin: auto;
+  width: max-content; height: max-content;
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 60px; padding: 0 26px 0 20px;
+  border: 0; border-radius: 999px;
+  background: var(--blanco); color: var(--tinta);
+  font: 600 19px/1 var(--sans);
+  cursor: pointer;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+}
+.play-grande svg { width: 26px; height: 26px; color: var(--cobre); }
+.play-grande[hidden], .controles[hidden] { display: none; }
+.avance { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(237, 230, 218, 0.16); }
+.avance span { display: block; height: 100%; background: var(--cobre-c); transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s linear; }
+.controles { position: relative; display: flex; gap: 10px; margin-top: 14px; }
+.ctl {
+  flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 12px;
+  border: 1.5px solid rgba(237, 230, 218, 0.45); border-radius: 4px;
+  background: transparent; color: var(--crema-osc);
+  font: 600 17px/1.1 var(--sans);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.ctl:hover { border-color: var(--crema-osc); }
+.ctl svg { width: 22px; height: 22px; flex: none; }
+.ctl.destacar { background: var(--crema-osc); color: var(--tinta); border-color: var(--crema-osc); }
+.ctl.sonido { flex-grow: 1.5; }
+@media (min-width: 900px) {
+  .escenario .wrap {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "video cab" "video resto";
+    column-gap: clamp(56px, 7vw, 120px);
+    row-gap: 28px;
+  }
+  .esc-cab { align-self: end; }
+  .esc-resto { align-self: start; }
+  .esc-video { width: min(460px, calc((100vh - 190px) * 9 / 16)); min-width: 300px; }
+}
+
+/* ---------- negocio ---------- */
+.negocio { background: var(--tinta); color: var(--crema-osc); }
+.negocio .kicker { color: var(--cobre-c); }
+.negocio .cab h2 em { color: var(--cobre-c); }
+.negocio .cab .entrada { color: var(--crema-osc-2); }
+.negocio .grilla { display: grid; gap: 36px; }
+.negocio .lado .btn { margin-top: 12px; }
+.casos { list-style: none; margin: 0; padding: 0; counter-reset: caso; }
+.casos li {
+  counter-increment: caso;
+  display: grid; grid-template-columns: 64px 1fr; gap: 6px 18px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(237, 230, 218, 0.2);
+}
+.casos li:last-child { border-bottom: 1px solid rgba(237, 230, 218, 0.2); }
+.casos li::before {
+  content: counter(caso, decimal-leading-zero);
+  grid-row: span 2;
+  font: italic 400 40px/1 var(--serif);
+  color: var(--cobre-c);
+  font-variant-numeric: lining-nums;
+}
+.casos h3 { font-size: clamp(25px, 2.3vw, 30px); color: #fff; }
+.casos p { color: var(--crema-osc-2); }
+.cita {
+  margin: clamp(48px, 6vw, 84px) 0 0;
+  padding-top: 36px;
+  border-top: 1px solid rgba(237, 230, 218, 0.35);
+}
+.cita p {
+  font: italic 300 clamp(32px, 4.4vw, 60px)/1.1 var(--serif);
+  letter-spacing: -0.02em;
+  color: #fff;
+  max-width: 20em;
+  text-wrap: balance;
+}
+.cita p span { color: var(--cobre-c); }
+.letra-fina { margin-top: 18px; font-size: 16px; color: var(--crema-osc-2); }
+@media (min-width: 960px) {
+  .negocio .grilla { grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; }
+  .negocio .lado { position: sticky; top: 40px; }
+  .negocio .cab h2 { font-size: clamp(36px, 3.7vw, 52px); }
+  .negocio .cab { margin-bottom: 0; }
+}
+
+/* ---------- cómo funciona ---------- */
+.pasos { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.paso { display: grid; gap: 12px; justify-items: start; }
+.paso svg { width: 100%; max-width: 280px; height: auto; }
+.paso h3 { font-size: clamp(26px, 2.4vw, 32px); }
+.paso h3 span { font-style: italic; color: var(--cobre); margin-right: 6px; }
+.paso p { color: var(--tinta-2); max-width: 22em; }
+.flecha { display: flex; justify-content: center; padding: 6px 0; color: var(--cobre); }
+.flecha svg { width: 46px; height: 46px; transform: rotate(90deg); }
+@media (min-width: 900px) {
+  .pasos { grid-template-columns: 1fr 56px 1fr 56px 1fr; gap: 24px; align-items: start; }
+  .flecha { padding: 0; margin-top: 70px; }
+  .flecha svg { transform: none; }
+}
+.internet {
+  margin-top: clamp(40px, 5vw, 64px);
+  display: grid; gap: 28px;
+  padding-top: 32px; border-top: 1px solid var(--tinta);
+}
+.internet .linea-punteada { display: flex; gap: 14px; align-items: center; font: 600 15px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cobre-t); }
+.internet .linea-punteada svg { width: 72px; height: 12px; flex: none; }
+.internet .grande { font: italic 400 clamp(26px, 2.8vw, 36px)/1.25 var(--serif); max-width: 26em; }
+@media (min-width: 900px) {
+  .internet { grid-template-columns: 4fr 8fr; align-items: baseline; }
+}
 
 /* ---------- qué instalamos ---------- */
-.grid { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
-.card { background: var(--blanco); border-radius: var(--r); padding: 28px; box-shadow: 0 2px 0 var(--linea); transition: transform .2s, box-shadow .2s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 2px 0 var(--linea), 0 16px 32px rgba(22,33,58,.08); }
-.card .ico { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: var(--cobre-suave); color: var(--cobre); margin-bottom: 16px; }
-.card .ico svg { width: 30px; height: 30px; }
-.card h3 { font-size: 21px; margin-bottom: 8px; }
-.card > p { color: var(--ink-2); }
-.extra { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.extra div { background: transparent; border: 2px dashed #D9CEBB; border-radius: var(--r); padding: 16px 20px; color: var(--ink-2); font-size: 16px; }
-.extra b { color: var(--ink); }
+.equipos { display: grid; gap: 0 72px; }
+.equipo { border-top: 1px solid var(--tinta); padding: 26px 0 34px; display: grid; gap: 12px; align-content: start; }
+.equipo h3 { font-size: clamp(28px, 2.6vw, 36px); }
+.equipo > p { color: var(--tinta-2); }
+@media (min-width: 860px) {
+  .equipos { grid-template-columns: 1fr 1fr; }
+}
+details.mas summary {
+  list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  font-weight: 600; color: var(--cobre-t);
+}
+details.mas summary::-webkit-details-marker { display: none; }
+details.mas summary::after { content: "+"; font: 400 26px/1 var(--serif); transition: transform .2s; }
+details.mas[open] summary::after { transform: rotate(45deg); }
+details.mas p { color: var(--tinta-2); padding: 4px 0 6px; max-width: 34em; }
+details.mas p + p { padding-top: 10px; }
 
-/* desplegables */
-.mas { margin-top: 14px; border-top: 1px solid var(--linea); padding-top: 12px; }
-.mas summary { cursor: pointer; list-style: none; font-weight: 700; color: var(--cobre); font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
-.mas summary::-webkit-details-marker { display: none; }
-.mas summary::after { content: "+"; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--cobre); display: grid; place-items: center; font-size: 16px; line-height: 1; transition: transform .25s; }
-.mas[open] summary::after { content: "–"; }
-.mas p { color: var(--ink-2); margin-top: 10px; animation: abre .3s ease; }
-.mas p + p { margin-top: 8px; }
-@keyframes abre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
-/* ---------- simulador ---------- */
-.sim-sec { background: var(--blanco); }
-.sim-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-bottom: 30px; }
-.selector-vista { display: inline-flex; background: var(--crema); border-radius: 999px; padding: 5px; gap: 4px; }
-.selector-vista button { border: 0; background: transparent; font: 700 16px 'Inter', sans-serif; color: var(--ink-2); padding: 12px 22px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
-.selector-vista button svg { width: 20px; height: 20px; }
-.selector-vista button.on { background: var(--ink); color: #fff; }
-.sim-cuerpo { display: grid; grid-template-columns: 1fr 300px; gap: 36px; align-items: start; }
-.acciones { background: var(--crema); border-radius: 20px; padding: 24px; position: sticky; top: 90px; }
-.acciones h3 { font-size: 19px; margin-bottom: 6px; }
-.acciones > p { color: var(--ink-2); font-size: 15px; margin-bottom: 16px; }
-.acciones button { width: 100%; text-align: left; display: flex; gap: 12px; align-items: center; border: 2px solid var(--linea); background: var(--blanco);
-  border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; font: 600 16px 'Inter', sans-serif; color: var(--ink); cursor: pointer; transition: border-color .15s, transform .15s; }
-.acciones button:hover { border-color: var(--cobre); transform: translateX(3px); }
-.acciones button span.e { font-size: 22px; }
-.acciones .pista-txt { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
-
-/* marcos: computador y celular */
-.marco { margin: 0 auto; transition: max-width .4s ease; }
-.marco.pc { max-width: 820px; }
-.marco.cel { max-width: 340px; }
-.marco.pc .borde { background: #0A0D14; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; box-shadow: 0 30px 60px rgba(22,33,58,.25); }
-.marco.pc .base { height: 16px; background: linear-gradient(#C9CED8, #A5ACB9); border-radius: 0 0 18px 18px; margin: 18px -54px -34px; }
-.marco.pc { padding-bottom: 16px; }
-.marco.pc .barra { display: flex; gap: 6px; align-items: center; padding: 0 4px 10px; }
-.marco.pc .barra i { width: 11px; height: 11px; border-radius: 50%; background: #3A4256; }
-.marco.pc .barra span { margin-left: 12px; flex: 1; background: #1A2133; color: #8693AE; font-size: 12px; border-radius: 6px; padding: 4px 12px; }
-.marco.cel .borde { background: #05080F; border-radius: 46px; padding: 12px; box-shadow: 0 30px 60px rgba(22,33,58,.3), inset 0 0 0 2px #2A3550; }
-.marco.cel .barra, .marco.cel .base { display: none; }
-.marco.cel.vibrando .borde { animation: zumba .5s linear; }
-@keyframes zumba { 10%,50%,90% { transform: translateX(-4px) rotate(-1deg); } 30%,70% { transform: translateX(4px) rotate(1deg); } }
-
-/* la app (colores reales del panel) */
-.app { --p: #0B1120; --s: #131C2E; --s2: #1C2740; --t: #E9EEF7; --t2: #A4B1C7; --t3: #8494AE; --a: #E8894A;
-  background: var(--p); color: var(--t); font-size: 14px; line-height: 1.4; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-.marco.pc .app { border-radius: 6px; height: 540px; }
-.marco.cel .app { border-radius: 34px; height: 660px; }
-/* cabecera como la del panel real: título + modos */
-.app-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--s); border-bottom: 1px solid #22304A; flex: none; }
-.marco.cel .app-head { padding: 42px 12px 10px; }
-.app-head .tit { font: 700 18px 'Sora', sans-serif; flex: 1; }
-.modos { display: flex; align-items: center; gap: 6px; }
-.modos .lbl { font-size: 10px; color: var(--t3); text-transform: uppercase; letter-spacing: .07em; margin-right: 2px; }
-.modos button { width: 36px; height: 36px; border-radius: 10px; border: 0; background: var(--s2); color: var(--t2); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s; }
-.modos button svg { width: 18px; height: 18px; }
-.modos button.on { background: var(--a); color: #2A1608; }
-.app-head .adm { color: var(--t2); font-size: 12px; display: flex; gap: 6px; align-items: center; margin-left: 8px; }
-.app-head .adm svg { width: 16px; height: 16px; }
-.marco.cel .app-head .adm, .marco.cel .modos .lbl { display: none; }
-.modo-txt { font-size: 12px; color: var(--t2); padding: 8px 16px; flex: none; border-bottom: 1px solid #1A2438; }
-.banner { display: none; align-items: center; gap: 8px; background: #3A1712; color: #FFD9D2; font-size: 13px; font-weight: 600; padding: 9px 16px; flex: none; }
-.banner.ve { display: flex; }
-.banner .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--alerta); flex: none; animation: late 1.2s infinite; }
-/* una sola pantalla: dos columnas en computador, una en celular */
-.app-main { flex: 1; overflow-y: auto; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; scrollbar-width: thin; scrollbar-color: #2A3A5E transparent; }
-.col { display: grid; gap: 12px; align-content: start; }
-.marco.cel .app-main { grid-template-columns: minmax(0, 1fr); padding: 10px 12px 18px; }
-.marco.cel .col { display: contents; }
-.marco.cel .bloque { order: var(--o); }
-.bloque { background: var(--s); border-radius: 16px; padding: 14px; transition: box-shadow .3s; }
-.bloque.foco { box-shadow: inset 0 0 0 2px var(--a); }
-.bloque h3.blq { margin: 0 0 10px; font: 700 14px 'Sora', sans-serif; color: var(--t); display: flex; align-items: center; gap: 8px; }
-.bloque h3.blq svg { width: 16px; height: 16px; color: var(--a); }
-.bloque h3.blq small { margin-left: auto; font: 500 11px 'Inter', sans-serif; color: var(--t3); }
-.clima { display: flex; align-items: center; gap: 14px; }
-.clima .grados { font: 700 34px/1 'Sora', sans-serif; }
-.clima small { color: var(--t2); font-size: 12px; display: block; }
-.clima-det { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-.clima-det div { background: var(--s2); border-radius: 10px; padding: 7px; text-align: center; font: 700 13px 'Sora', sans-serif; }
-.clima-det span { display: block; font: 500 10px 'Inter', sans-serif; color: var(--t3); }
-
-.luces { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.luz { border: 0; background: var(--s2); color: var(--t); border-radius: 12px; padding: 12px; text-align: left; cursor: pointer; font: 600 13px 'Inter', sans-serif; display: grid; gap: 8px; transition: background .25s; }
-.luz .fila { display: flex; justify-content: space-between; align-items: center; }
-.luz .bulbo { width: 26px; height: 26px; color: var(--t3); transition: color .25s, filter .25s; }
-.luz.on { background: #3A2614; }
-.luz.on .bulbo { color: #FFC27A; filter: drop-shadow(0 0 8px rgba(255,180,100,.8)); }
-.sw { width: 36px; height: 21px; border-radius: 999px; background: #3A4766; position: relative; transition: background .2s; flex: none; }
-.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; border-radius: 50%; background: #fff; transition: left .2s; }
-.luz.on .sw { background: var(--a); }
-.luz.on .sw::after { left: 18px; }
-.luz small { color: var(--t2); font-weight: 500; font-size: 11px; }
-
-.sensores { display: grid; gap: 8px; }
-.sensor { display: flex; align-items: center; gap: 10px; background: var(--s2); border-radius: 12px; padding: 10px 12px; }
-.sensor .pto { width: 10px; height: 10px; border-radius: 50%; background: #43BE8B; flex: none; }
-.sensor.alerta .pto { background: var(--alerta); box-shadow: 0 0 0 0 rgba(220,75,54,.6); animation: late 1.2s infinite; }
-.sensor.aviso .pto { background: var(--aviso); }
-@keyframes late { 70% { box-shadow: 0 0 0 10px rgba(220,75,54,0); } 100% { box-shadow: 0 0 0 0 rgba(220,75,54,0); } }
-.sensor div { flex: 1; } .sensor b { display: block; font-size: 13px; } .sensor small { color: var(--t2); font-size: 12px; }
-.sensor .val { font: 700 13px 'Sora', sans-serif; color: var(--t2); }
-
-.camara { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; background: #1A222F; }
-.camara svg.escena { width: 100%; height: 100%; display: block; }
-.camara .vivo { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.55); color: #fff; font: 700 10px 'Inter', sans-serif; padding: 3px 8px; border-radius: 6px; display: flex; gap: 5px; align-items: center; }
-.camara .vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FF4D4D; animation: parpadea 1.4s infinite; }
-.camara .reloj { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,.55); color: #fff; font: 600 10px 'Inter', monospace; padding: 3px 7px; border-radius: 6px; }
-.camara .nombre { position: absolute; bottom: 8px; left: 8px; color: #fff; font: 600 11px 'Inter', sans-serif; text-shadow: 0 1px 3px #000; }
-.camara .persona { transition: transform 3s linear, opacity .4s; opacity: 0; }
-.camara.paso .persona { opacity: 1; transform: translateX(150px); }
-
-.historial { display: grid; gap: 6px; max-height: 210px; overflow-y: auto; }
-.ev { display: flex; gap: 10px; font-size: 12px; padding: 8px 10px; background: var(--s2); border-radius: 10px; animation: abre .3s ease; }
-.ev time { color: var(--t3); flex: none; font-variant-numeric: tabular-nums; }
-.ev.rojo { box-shadow: inset 3px 0 0 var(--alerta); } .ev.cobre { box-shadow: inset 3px 0 0 var(--a); }
-.vacio { color: var(--t3); font-size: 12px; }
-
-.toast { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 5; background: rgba(250,251,253,.97); color: #16213A; border-radius: 16px; padding: 12px 14px;
-  display: flex; gap: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.4); transform: translateY(-140%); transition: transform .45s cubic-bezier(.2,.9,.3,1.2); }
-.marco.pc .toast { left: auto; width: 320px; top: 14px; right: 14px; }
-.marco.cel .toast { top: 40px; }
-.toast.ve { transform: none; }
-.toast .ic { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; background: var(--noche-2); }
-.toast b { display: block; font-size: 14px; } .toast small { color: #6B7690; font-size: 12px; }
-.sim-nota { text-align: center; color: var(--ink-2); font-size: 14px; margin-top: 22px; }
+.extras { margin-top: clamp(28px, 4vw, 48px); background: var(--papel-2); padding: 0 clamp(22px, 3.5vw, 44px); }
+.extras summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  min-height: 76px; padding: 14px 0;
+  font: 400 clamp(24px, 2.2vw, 30px)/1.2 var(--serif);
+}
+.extras summary::-webkit-details-marker { display: none; }
+.extras summary small { display: block; margin-top: 4px; font: 400 16px/1.3 var(--sans); color: var(--tinta-2); }
+.extras summary::after { content: "+"; font: 300 34px/1 var(--serif); color: var(--cobre); flex: none; transition: transform .2s; }
+.extras[open] summary::after { transform: rotate(45deg); }
+.extras ul { list-style: none; margin: 0; padding: 6px 0 22px; display: grid; gap: 18px 32px; }
+.extras li b { display: block; font-weight: 600; }
+.extras li span { color: var(--tinta-2); font-size: 17px; }
+.extras .pie { padding-bottom: 28px; }
+@media (min-width: 760px) { .extras ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .extras ul { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- por qué ---------- */
-.razones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.razon { background: var(--blanco); border-radius: var(--r); padding: 26px; box-shadow: 0 2px 0 var(--linea); }
-.razon .chk { width: 44px; height: 44px; border-radius: 50%; background: var(--cobre); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; margin-bottom: 14px; }
-.razon h3 { font-size: 20px; }
-.control { margin-top: 26px; display: flex; gap: 18px; align-items: center; background: var(--noche-2); color: #E9EEF7; border-radius: var(--r); padding: 22px 26px; }
-.control .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; background: rgba(232,137,74,.18); color: var(--cobre-claro); display: grid; place-items: center; }
-.control .ic svg { width: 28px; height: 28px; }
-.control b { color: #fff; font-size: 18px; display: block; margin-bottom: 2px; }
-.control p { color: #C9D2E3; }
+.porque { background: var(--papel-2); }
+.razones { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 56px; counter-reset: razon; }
+.razones li { counter-increment: razon; padding: 26px 0 30px; border-top: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
+.razones li::before {
+  content: counter(razon);
+  font: italic 300 64px/0.9 var(--serif);
+  color: var(--cobre);
+  margin-bottom: 6px;
+  font-variant-numeric: lining-nums;
+}
+.razones h3 { font-size: clamp(25px, 2.2vw, 30px); }
+.razones p { color: var(--tinta-2); font-size: 17px; }
+@media (min-width: 720px) { .razones { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .razones { grid-template-columns: repeat(4, 1fr); gap: 0 40px; } }
 
-/* ---------- fácil de usar ---------- */
-.facil { background: var(--blanco); }
-.facil-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.facil-item { text-align: center; padding: 10px; }
-.facil-item .ico { width: 84px; height: 84px; border-radius: 50%; background: var(--cobre-suave); color: var(--cobre); display: grid; place-items: center; margin: 0 auto 16px; }
-.facil-item .ico svg { width: 40px; height: 40px; }
-.facil-item h3 { font-size: 20px; margin-bottom: 6px; }
-.facil-item p { color: var(--ink-2); }
-
-/* ---------- pasos ---------- */
-.pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: p; position: relative; }
-.pasos::before { content: ""; position: absolute; top: 28px; left: 12%; right: 12%; height: 3px; background: repeating-linear-gradient(90deg, var(--cobre) 0 10px, transparent 10px 18px); opacity: .5; }
-.pasos li { counter-increment: p; text-align: center; position: relative; }
-.pasos li::before { content: counter(p); display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 16px;
-  background: var(--cobre); color: #fff; font: 800 22px 'Sora', sans-serif; box-shadow: 0 0 0 8px var(--crema); position: relative; }
-.pasos h3 { font-size: 19px; margin-bottom: 6px; }
-.pasos p { color: var(--ink-2); font-size: 16px; }
+/* ---------- cómo trabajamos ---------- */
+.trabajo { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 40px; counter-reset: t; }
+.trabajo li { counter-increment: t; border-top: 2px solid var(--tinta); padding: 22px 0 30px; display: grid; gap: 10px; align-content: start; }
+.trabajo li::before { content: counter(t); font: 400 52px/1 var(--serif); font-variant-numeric: lining-nums; }
+.trabajo h3 { font-size: clamp(25px, 2.2vw, 30px); }
+.trabajo p { color: var(--tinta-2); font-size: 17px; }
+.trabajo .cuando { font: italic 400 19px/1.3 var(--serif); color: var(--cobre-t); }
+@media (min-width: 700px) { .trabajo { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .trabajo { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---------- preguntas ---------- */
-.faq { background: var(--blanco); }
-.faq-lista { max-width: 820px; margin: 0 auto; }
+.preguntas { border-top: 1px solid var(--linea); }
+.preguntas .grilla { display: grid; gap: 28px; }
+.preguntas .lado p { color: var(--tinta-2); margin-top: 18px; max-width: 22em; }
+.preguntas .lado .btn { margin-top: 24px; }
+.faq { border-top: 1px solid var(--tinta); }
 .faq details { border-bottom: 1px solid var(--linea); }
-.faq summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; padding: 20px 44px 20px 0; position: relative; }
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  min-height: 64px; padding: 14px 0;
+  font: 400 clamp(22px, 2vw, 26px)/1.25 var(--serif);
+}
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 0; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--cobre-suave); color: var(--cobre); display: grid; place-items: center; font-size: 22px; transition: transform .25s; }
+.faq summary::after { content: "+"; font: 300 34px/1 var(--serif); color: var(--cobre); flex: none; transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { color: var(--ink-2); padding: 0 0 20px; animation: abre .3s ease; }
-
-/* ---------- contacto ---------- */
-.contacto { background: radial-gradient(900px 400px at 50% 0%, #22304F, transparent 70%), var(--noche); color: #fff; text-align: center; }
-.contacto .bajada { color: #C9D2E3; margin: 0 auto 30px; }
-.contacto .ctas { justify-content: center; }
-.datos { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 16px; color: #C9D2E3; }
-.datos a { text-decoration: none; }
-footer { background: var(--noche); color: #8693AE; text-align: center; font-size: 14px; padding: 20px 20px 30px; border-top: 1px solid #1C2740; }
-
-/* botón flotante de WhatsApp */
-.wa-flota { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center;
-  box-shadow: 0 10px 24px rgba(31,168,85,.45); transition: transform .2s; }
-.wa-flota:hover { transform: scale(1.08); }
-.wa-flota svg { width: 32px; height: 32px; }
-
-/* aparición al bajar */
-.aparece { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-.aparece.visto { opacity: 1; transform: none; }
-.aparece.d1 { transition-delay: .1s; } .aparece.d2 { transition-delay: .2s; } .aparece.d3 { transition-delay: .3s; }
-
-/* ---------- celular ---------- */
-@media (max-width: 900px) {
-  .menu a:not(.btn) { display: none; }
-  section { padding: 60px 0; }
-  .hero { padding: 40px 0 64px; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
-  .hero .lead { font-size: 18px; }
-  .tel-hero, .tel { width: 260px; } .tel { height: 520px; }
-  .ctas .btn { flex: 1 1 100%; }
-  .slide { grid-template-columns: 1fr; flex-basis: 88%; }
-  .slide .ilus { min-height: 200px; } .slide .ilus svg { max-width: 220px; }
-  .slide .txt { padding: 26px 22px; }
-  .cadena { grid-template-columns: 1fr; gap: 6px; }
-  .cable { width: 4px; height: 48px; margin: 0 auto 10px; }
-  .cable.va i { animation-name: baja; }
-  @keyframes baja { 0% { top: 0; left: 50%; opacity: 1; } 100% { top: 100%; left: 50%; opacity: 1; } }
-  .eslabon .circ { width: 104px; height: 104px; margin-bottom: 12px; }
-  .grid, .extra, .razones, .facil-grid { grid-template-columns: 1fr; }
-  .sim-cuerpo { grid-template-columns: 1fr; }
-  .acciones { position: static; order: -1; }
-  .marco.pc .app-main { grid-template-columns: minmax(0, 1fr); }
-  .marco.pc .col { display: contents; }
-  .marco.pc .bloque { order: var(--o); }
-  .marco.pc .app-head .adm, .marco.pc .modos .lbl { display: none; }
-  .marco.pc .base { margin: 18px -24px -34px; }
-  .pasos { grid-template-columns: 1fr; text-align: left; }
-  .pasos::before { display: none; }
-  .pasos li { display: grid; grid-template-columns: 58px 1fr; gap: 0 16px; text-align: left; }
-  .pasos li::before { margin: 0; grid-row: span 2; }
-  .control { flex-direction: column; align-items: flex-start; }
+.faq details p { padding: 0 0 22px; color: var(--tinta-2); max-width: 38em; }
+@media (min-width: 960px) {
+  .preguntas .grilla { grid-template-columns: 4fr 8fr; gap: 88px; align-items: start; }
+  .preguntas .lado { position: sticky; top: 40px; }
+  .preguntas .cab h2 { font-size: clamp(38px, 3.8vw, 54px); }
+  .preguntas .cab { margin-bottom: 0; }
 }
+
+/* ---------- cierre ---------- */
+.cierre { background: var(--tinta); color: var(--crema-osc); text-align: center; padding: clamp(80px, 11vw, 150px) 0; }
+.cierre h2 { font: italic 300 clamp(48px, 13vw, 140px)/0.95 var(--serif); letter-spacing: -0.035em; color: #fff; }
+.cierre .entrada { font-size: clamp(19px, 1.6vw, 22px); color: var(--crema-osc-2); max-width: 30em; margin: 26px auto 36px; }
+.cierre .acciones { justify-content: center; }
+.cierre .btn-linea { color: var(--crema-osc); }
+.cierre .btn-linea:hover { background: var(--crema-osc); color: var(--tinta); border-color: var(--crema-osc); }
+.cierre .quienes {
+  max-width: 34em; margin: 52px auto 0; padding-top: 32px;
+  border-top: 1px solid rgba(237, 230, 218, 0.2);
+  font: italic 400 clamp(20px, 1.8vw, 24px)/1.5 var(--serif);
+  color: var(--crema-osc);
+}
+.contacto { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; color: var(--crema-osc-2); font-size: 17px; }
+.contacto li { display: flex; align-items: center; min-height: 44px; }
+.contacto a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: rgba(237, 230, 218, .4); text-underline-offset: 5px; }
+
+.pie { }
+footer.pie-pagina { background: var(--tinta); color: var(--crema-osc-2); border-top: 1px solid rgba(237, 230, 218, .15); }
+footer.pie-pagina .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-top: 22px; padding-bottom: 26px; font-size: 15px; }
+footer.pie-pagina .marca-pie { display: inline-flex; align-items: center; gap: 10px; }
+footer.pie-pagina .perro { width: 40px; height: 38px; }
+footer.pie-pagina b { font-size: 18px; color: #fff; }
+footer.pie-pagina b i { color: var(--cobre-c); }
+.cierre .perro { width: 92px; height: 88px; margin: 0 auto 26px; }
+
+/* ---------- barra de WhatsApp en celular ---------- */
+.barra-wa {
+  position: fixed; left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 20;
+  transform: translateY(160%);
+  transition: transform .35s ease;
+}
+.barra-wa { opacity: 0; visibility: hidden; transition: transform .35s ease, opacity .35s ease, visibility 0s linear .35s; }
+.barra-wa .btn { width: 100%; box-shadow: 0 12px 30px -10px rgba(24, 32, 47, .6); }
+.barra-wa.ver { transform: none; opacity: 1; visibility: visible; transition: transform .35s ease, opacity .35s ease; }
+@media (min-width: 900px) { .barra-wa { display: none; } }
+
+/* ---------- celular: más compacto ---------- */
+@media (max-width: 899px) {
+  /* cómo funciona: dibujo a la izquierda y texto a la derecha, sin flechas */
+  .pasos { gap: 26px; }
+  .paso { grid-template-columns: 116px 1fr; column-gap: 18px; row-gap: 6px; align-items: start; }
+  .paso svg { grid-row: span 2; max-width: none; }
+  .flecha { display: none; }
+}
+@media (max-width: 719px) {
+  .seccion { padding: 52px 0; }
+  .cab { margin-bottom: 30px; }
+  .razones li { grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 20px 0 22px; }
+  .razones li::before { grid-row: span 2; font-size: 48px; margin: 0; }
+  .trabajo li { grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 18px 0 22px; }
+  .trabajo li::before { grid-row: span 3; font-size: 44px; }
+  .equipo { padding: 22px 0 22px; }
+  .casos li { padding: 20px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .aparece { opacity: 1; transform: none; }
-}
-
-/* ===== Arreglos de la auditoría 02-11 (comunes a las tres propuestas) ===== */
-/* 1. Todo visible al cargar: la aparición queda como un leve desplazamiento, nunca invisible */
-.aparece, .aparece.visto { opacity: 1 !important; }
-/* 3. WhatsApp legible: verde de marca con letra oscura (7,4:1) */
-.btn-wa, .wa-flota { background: #25D366; color: #0B2E17; }
-.btn-wa { box-shadow: 0 8px 20px rgba(37,211,102,.28); }
-/* 5. El botón flotante aparece después de la portada (lo maneja el script de abajo) */
-.wa-flota { transition: transform .25s, opacity .25s; }
-.wa-flota.oculto { opacity: 0; transform: scale(.6); pointer-events: none; }
-/* 11. Foco visible con teclado */
-:focus-visible { outline: 3px solid var(--foco, #E8894A); outline-offset: 3px; border-radius: 6px; }
-
-/* ===== Propuesta C · Hogar sereno =====
-   Una casa tranquila: blanco con franjas gris azulado muy suaves, más aire y menos cajas.
-   Las tarjetas se vuelven listas separadas por líneas finas. Red Hat Display y Red Hat Text
-   son una misma familia: amable y profesional a la vez. */
-:root {
-  --crema: #FFFFFF;
-  --blanco: #F1F4F8;     /* franjas alternas */
-  --ink: #1A2233; --ink-2: #4F5B70;
-  --linea: #DDE3EC;
-  --cobre: #B4561C; --cobre-claro: #E07B39;
-  --cobre-suave: #F7ECE4;
-  --foco: #B4561C;
-  --r: 10px;
-}
-body { font-family: 'Red Hat Text', 'Segoe UI', system-ui, sans-serif; font-size: 18px; }
-h1, h2, h3, .marca { font-family: 'Red Hat Display', 'Segoe UI', sans-serif; letter-spacing: -.01em; text-wrap: balance; }
-h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 800; }
-section { padding: 96px 0; }
-section:not(.hero):not(.contacto) .centro { text-align: left; }
-section:not(.hero):not(.contacto) .centro .bajada { margin-left: 0; }
-.kicker { color: var(--cobre); letter-spacing: .14em; font-weight: 700; }
-/* Contraste (Lighthouse, 13-11): el cobre de las etiquetas chicas daba 4,4 sobre el fondo claro
-   (mínimo 4,5) → un tono apenas más oscuro solo ahí; sobre azul noche va el cobre claro (6,3). */
-section:not(.flujo) .kicker:not(.zona) { color: #AD5219; }
-.flujo .kicker { color: var(--cobre-claro); }
-.card, .razon { background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid var(--linea); padding: 24px 0 8px; }
-.card:hover { transform: none; box-shadow: none; }
-.card .ico { background: transparent; color: var(--cobre); width: auto; height: auto; justify-content: start; }
-.slide { box-shadow: none; border: 1px solid var(--linea); }
-.sim-sec, .faq { background: var(--blanco); }
-.facil { background: var(--crema); }
-.acciones { background: var(--crema); border: 1px solid var(--linea); }
-.faq summary::after { background: transparent; border: 1px solid var(--linea); color: var(--cobre); }
-/* la v2 escribe Sora directo en algunos lugares */
-.pasos li::before, .tel .hora, .eslabon h3 { font-family: 'Red Hat Display', 'Segoe UI', sans-serif; }
-
-
-/* ===== Contenido v3 (02-11): video, servicios adicionales, quiénes somos ===== */
-.video-sec { background: var(--blanco); }
-.video-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-.video-txt .bajada { margin-bottom: 26px; }
-.video-marco { justify-self: center; width: min(100%, 340px); border-radius: 28px; overflow: hidden;
-  background: var(--noche); box-shadow: 0 24px 50px rgba(11,17,32,.22); aspect-ratio: 9 / 16; }
-.video-marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.adicionales { margin-top: 40px; border-top: 1px solid var(--linea); padding-top: 28px; }
-.adicionales h3 { font-size: 22px; margin-bottom: 14px; }
-.adicionales ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 32px; }
-.adicionales li { padding: 12px 0; border-bottom: 1px solid var(--linea); }
-.adicionales li b { display: block; color: var(--ink); }
-.adicionales li span { color: var(--ink-2); font-size: 16px; }
-.adicionales p { margin-top: 16px; color: var(--ink-2); font-size: 16px; }
-.adicionales p a { color: var(--cobre); font-weight: 700; }
-.razones { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 32px; }
-.razon { display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; align-items: start; padding: 18px 0 6px; }
-.razon .chk { width: 30px; height: 30px; font-size: 16px; margin: 2px 0 0; }
-.razon h3 { font-size: 19px; margin: 0; }
-.razon .mas { grid-column: 2; margin-top: 6px; padding-top: 0; border-top: 0; }
-.quienes-grid { display: grid; grid-template-columns: 160px 1fr; gap: 40px; align-items: center; }
-.quienes-sello { color: var(--cobre); width: 140px; }
-.quienes .bajada { margin-bottom: 0; }
-@media (max-width: 760px) {
-  .video-grid, .quienes-grid { grid-template-columns: 1fr; gap: 28px; }
-  .quienes-sello { width: 96px; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
 
-<nav>
+<!-- El logo de Samadot (el perro), dibujado una vez y usado en la cabecera, el cierre y el pie -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="perro" viewBox="20 44 200 192">
+    <path d="M64 76 C36 82 26 122 32 152 C36 174 52 186 64 178 C74 171 76 148 73 122 C71 102 71 86 64 76 Z" fill="#7A4A2B"/>
+    <path d="M176 76 C204 82 214 122 208 152 C204 174 188 186 176 178 C166 171 164 148 167 122 C169 102 169 86 176 76 Z" fill="#7A4A2B"/>
+    <ellipse cx="120" cy="118" rx="62" ry="66" fill="#C4854F"/>
+    <path d="M106 54 C106 92 103 112 97 132 L143 132 C137 112 134 92 134 54 C130 51 110 51 106 54 Z" fill="#F7F3EC"/>
+    <ellipse cx="120" cy="150" rx="42" ry="31" fill="#F7F3EC"/>
+    <ellipse cx="93" cy="112" rx="8.5" ry="10" fill="#2B1D14"/>
+    <ellipse cx="147" cy="112" rx="8.5" ry="10" fill="#2B1D14"/>
+    <circle cx="96" cy="109" r="2.6" fill="#fff" opacity=".9"/>
+    <circle cx="150" cy="109" r="2.6" fill="#fff" opacity=".9"/>
+    <path d="M104 137 Q120 129 136 137 Q137 149 120 158 Q103 149 104 137 Z" fill="#1B1B1E"/>
+    <path d="M120 158 L120 165 M120 165 Q111 172 103 167 M120 165 Q129 172 137 167" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M75 179 Q120 206 165 179 L160 199 Q120 222 80 199 Z" fill="#2E3542" stroke="#EDE6DA" stroke-opacity=".6" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="120" cy="213" r="18" fill="#ffffff" stroke="#E07B39" stroke-width="4.5"/>
+    <circle cx="120" cy="219.5" r="3.8" fill="#E07B39"/>
+    <path d="M110.5 212.5 Q120 203.5 129.5 212.5 M105 206.5 Q120 192.5 135 206.5" stroke="#E07B39" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="cabecera">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Samadot, ir al inicio">
-      <svg viewBox="0 0 240 240" aria-hidden="true">
-        <path d="M64 76 C36 82 26 122 32 152 C36 174 52 186 64 178 C74 171 76 148 73 122 C71 102 71 86 64 76 Z" fill="#7A4A2B"/>
-        <path d="M176 76 C204 82 214 122 208 152 C204 174 188 186 176 178 C166 171 164 148 167 122 C169 102 169 86 176 76 Z" fill="#7A4A2B"/>
-        <ellipse cx="120" cy="118" rx="62" ry="66" fill="#C4854F"/>
-        <path d="M106 54 C106 92 103 112 97 132 L143 132 C137 112 134 92 134 54 C130 51 110 51 106 54 Z" fill="#F7F3EC"/>
-        <ellipse cx="120" cy="150" rx="42" ry="31" fill="#F7F3EC"/>
-        <ellipse cx="93" cy="112" rx="8" ry="9.5" fill="#2B1D14"/>
-        <ellipse cx="147" cy="112" rx="8" ry="9.5" fill="#2B1D14"/>
-        <path d="M104 137 Q120 129 136 137 Q137 149 120 158 Q103 149 104 137 Z" fill="#1B1B1E"/>
-        <path d="M76 180 Q120 206 164 180 L160 197 Q120 220 80 197 Z" fill="#262B33"/>
-        <circle cx="120" cy="213" r="12" fill="#ffffff" stroke="#E07B39" stroke-width="3"/>
-        <circle cx="120" cy="216" r="2.6" fill="#E07B39"/>
-        <path d="M113 212 Q120 205 127 212 M109.5 207.5 Q120 197.5 130.5 207.5" stroke="#E07B39" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      </svg>
-      SAMADOT
-    </a>
-    <div class="menu">
-      <a href="#ayuda">En qué te ayuda</a>
-      <a href="#simulador">Pruébalo</a>
-      <a href="#como">Cómo trabajamos</a>
+    <a class="marca" href="#inicio"><svg class="perro" aria-hidden="true"><use href="#perro"/></svg><b>SAMA<i>DOT</i></b><span>Domótica en la Región del Maule</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#un-dia">Un día</a>
+      <a href="#negocio">Negocios</a>
+      <a href="#como-funciona">Cómo funciona</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20tengo%20una%20consulta.">WhatsApp</a>
-    </div>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20tengo%20una%20consulta.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
+      <span><span class="largo">Escríbenos por </span>WhatsApp</span>
+    </a>
   </div>
-</nav>
+</header>
 
-<!-- ============ 1. PORTADA ============ -->
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <span class="kicker zona">Toda la Región del Maule</span>
-      <h1>Tu casa inteligente, <em>sin mensualidades</em></h1>
-      <p class="lead">Configúrala a tu gusto: luces que se prenden solas, rutinas a tu horario y todo lo manejas desde el celular. Y cuando no estás, te enteras de lo que pasa en tu casa. <b>Pagas una sola vez y sin contrato.</b></p>
-      <div class="ctas">
-        <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20para%20mi%20casa.">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg>
-          Pregúntanos por WhatsApp
-        </a>
-        <a class="btn btn-sec" href="tel:+56963365302">Llamar</a>
+<main id="inicio">
+
+  <!-- ===================== PORTADA ===================== -->
+  <section class="portada" id="portada" aria-labelledby="titulo">
+    <div class="wrap">
+      <div class="texto">
+        <p class="kicker">Domótica para tu casa y tu negocio</p>
+        <h1 id="titulo">Tu casa inteligente, <em>sin mensualidades</em></h1>
+        <p class="bajada">Configúrala a tu gusto: luces que se prenden solas, rutinas a tu horario y todo lo manejas desde el celular. Y cuando no estás, te enteras de lo que pasa en tu casa o en tu negocio. Pagas una sola vez y sin contrato.</p>
+        <div class="acciones">
+          <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20para%20mi%20casa.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
+            Pregúntanos por WhatsApp
+          </a>
+          <a class="btn btn-linea" href="tel:+56963365302">Llamar</a>
+        </div>
+        <ul class="tranquilo">
+          <li>Respondemos el mismo día hábil</li>
+          <li>No necesitas saber de tecnología</li>
+          <li>Lo dejamos funcionando en un día</li>
+        </ul>
       </div>
-      <div class="plazos">
-        <span>Respondemos el mismo día hábil</span>
-        <span>No necesitas saber de tecnología</span>
-        <span>Lo dejamos funcionando en un día</span>
-      </div>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="img/casa-perro-45-600.webp 600w, img/casa-perro-45-960.webp 960w" sizes="(min-width: 920px) 490px, calc(100vw - 40px)">
+          <img src="img/casa-perro-45.jpg" width="960" height="1200" alt="Fachada de una casa de un piso con techo de tejas al atardecer; un perro beagle sentado en la entrada del antejardín." fetchpriority="high">
+        </picture>
+        <div class="aviso" role="img" aria-label="Ejemplo de aviso en el celular: 19:42, Entrada. Se prendió la luz porque está oscureciendo.">
+          <span class="app"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="#E59460"/></svg></span>
+          <span class="cuerpo">
+            <span class="meta"><b>Samadot · Entrada</b><span>19:42</span></span>
+            <p>Se prendió la luz: está oscureciendo.</p>
+          </span>
+        </div>
+        <figcaption>La luz de la entrada sigue al sol: se prende sola cuando oscurece.</figcaption>
+      </figure>
     </div>
+  </section>
 
-    <div class="tel-hero" aria-hidden="true">
-      <div class="halo"></div>
-      <div class="tel">
+  <div class="filete" role="note" aria-label="En resumen">
+    <ul>
+      <li>Para tu casa</li>
+      <li>Para tu negocio</li>
+      <li>Toda la Región del Maule</li>
+      <li>Sin mensualidades</li>
+      <li>Sin contrato</li>
+    </ul>
+  </div>
+
+  <!-- ===================== UN DÍA: EL VIDEO ===================== -->
+  <section class="escenario" id="un-dia" aria-labelledby="t-dia">
+    <div class="wrap">
+      <header class="esc-cab">
+        <p class="kicker"><span class="num">I.</span>Un día con Samadot</p>
+        <h2 id="t-dia">Mira lo que hace tu casa <em>mientras tú vives</em></h2>
+      </header>
+
+      <div class="esc-video">
         <div class="pantalla">
-          <div class="isla"></div>
-          <div class="hora" id="heroHora">21:40</div>
-          <div class="fecha" id="heroFecha">martes 28 de octubre</div>
-          <div class="notifs" id="heroNotifs"></div>
+          <video id="video-dia" controls muted playsinline preload="none" poster="img/video-portada.jpg" width="1080" height="1920" aria-label="Video: así es un día con Samadot. Dura 1 minuto y 25 segundos y trae subtítulos.">
+            <source src="video/samadot-un-dia.mp4" type="video/mp4">
+          </video>
+          <button class="play-grande" type="button" hidden></button>
+          <div class="avance" aria-hidden="true" hidden><span></span></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ============ 1b. VIDEO: UN DÍA CON SAMADOT (06-11: rehecho, domótica primero, sin ubicación) ============ -->
-<section class="video-sec" id="video">
-  <div class="wrap video-grid">
-    <div class="video-txt">
-      <span class="kicker">En un minuto y medio</span>
-      <h2>Así es un día con Samadot</h2>
-      <p class="bajada">La luz que se prende sola en la mañana, el aviso de una fuga en la tarde, la entrada iluminada al atardecer y todo apagado a la hora de dormir.</p>
-      <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20el%20video%20y%20quiero%20cotizar%20para%20mi%20casa.">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg>
-        Quiero esto en mi casa
-      </a>
-    </div>
-    <div class="video-marco">
-      <video controls playsinline preload="none" poster="video/samadot-un-dia.jpg" aria-label="Video: un día con Samadot">
-        <source src="video/samadot-un-dia.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 2. CARRUSEL: EN QUÉ TE AYUDA ============ -->
-<section id="ayuda">
-  <div class="wrap">
-    <div class="centro aparece">
-      <span class="kicker">¿En qué te ayuda?</span>
-      <h2>Problemas de todos los días, resueltos</h2>
-      <p class="bajada">Desliza para ver algunos ejemplos.</p>
-    </div>
-
-    <div class="carrusel aparece d1" aria-roledescription="carrusel" aria-label="Ejemplos de uso">
-      <div class="pista" id="pista">
-
-        <article class="slide" aria-label="1 de 5">
-          <div class="ilus">
-            <svg viewBox="0 0 300 220" aria-hidden="true">
-              <rect x="40" y="40" width="130" height="150" rx="10" fill="#22304F"/>
-              <path d="M40 70 L105 22 L170 70" fill="none" stroke="#2F416A" stroke-width="10" stroke-linejoin="round"/>
-              <rect x="62" y="90" width="38" height="34" rx="4" fill="#FFC27A" class="parpadea"/>
-              <rect x="112" y="90" width="38" height="34" rx="4" fill="#33466F"/>
-              <rect x="88" y="140" width="34" height="50" rx="4" fill="#33466F"/>
-              <g class="vibra">
-                <rect x="186" y="66" width="86" height="138" rx="14" fill="#0B1120" stroke="#E8894A" stroke-width="3"/>
-                <rect x="196" y="92" width="66" height="76" rx="10" fill="#3A2614"/>
-                <circle cx="214" cy="112" r="8" fill="#FFC27A"/>
-                <rect x="233" y="105" width="22" height="13" rx="6.5" fill="#E8894A"/>
-                <circle cx="248" cy="111.5" r="4.5" fill="#fff"/>
-                <text x="204" y="152" font-family="Inter" font-size="13" font-weight="700" fill="#E9EEF7">Living</text>
-                <rect x="216" y="188" width="26" height="4" rx="2" fill="#33466F"/>
-              </g>
-            </svg>
-          </div>
-          <div class="txt">
-            <span class="prob">El problema</span>
-            <h3>Te acostaste y quedó una luz prendida al otro lado de la casa.</h3>
-            <p class="sol">La apagas desde el celular, sin levantarte.</p>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="2 de 5">
-          <div class="ilus">
-            <svg viewBox="0 0 300 220" aria-hidden="true">
-              <circle cx="240" cy="50" r="22" fill="#F7F3EC"/>
-              <circle cx="250" cy="44" r="20" fill="#16213A"/>
-              <circle cx="60" cy="40" r="2" fill="#fff"/><circle cx="110" cy="24" r="1.6" fill="#fff"/><circle cx="190" cy="30" r="1.8" fill="#fff"/>
-              <rect x="70" y="80" width="160" height="120" rx="8" fill="#22304F"/>
-              <path d="M60 90 L150 34 L240 90" fill="none" stroke="#2F416A" stroke-width="10" stroke-linejoin="round"/>
-              <rect x="134" y="132" width="34" height="68" rx="4" fill="#33466F"/>
-              <circle cx="190" cy="122" r="9" fill="#FFC27A"/>
-              <circle cx="190" cy="122" r="30" fill="#FFC27A" opacity=".25" class="brilla"/>
-              <circle cx="190" cy="122" r="50" fill="#FFC27A" opacity=".12" class="brilla"/>
-              <path d="M30 200 H270" stroke="#2F416A" stroke-width="4"/>
-            </svg>
-          </div>
-          <div class="txt">
-            <span class="prob">El problema</span>
-            <h3>Llegas de noche y la entrada está oscura.</h3>
-            <p class="sol">La luz se prende sola cuando oscurece.</p>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="3 de 5">
-          <div class="ilus">
-            <svg viewBox="0 0 300 220" aria-hidden="true">
-              <path d="M40 60 H130 V80 H110" fill="none" stroke="#33466F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M110 92 C102 106 102 112 110 118 C118 112 118 106 110 92Z" fill="#6FB6FF" class="gota"/>
-              <ellipse cx="110" cy="182" rx="56" ry="10" fill="#6FB6FF" opacity=".45"/>
-              <rect x="88" y="168" width="44" height="14" rx="7" fill="#E9EEF7"/>
-              <circle cx="110" cy="175" r="18" fill="none" stroke="#DC4B36" stroke-width="3" class="onda"/>
-              <circle cx="110" cy="175" r="18" fill="none" stroke="#DC4B36" stroke-width="3" class="onda d2"/>
-              <g class="vibra">
-                <rect x="196" y="58" width="74" height="132" rx="14" fill="#0B1120" stroke="#DC4B36" stroke-width="3"/>
-                <rect x="204" y="92" width="58" height="46" rx="8" fill="#F7F3EC"/>
-                <text x="233" y="111" text-anchor="middle" font-family="Inter" font-size="11" font-weight="800" fill="#DC4B36">¡Fuga de</text>
-                <text x="233" y="127" text-anchor="middle" font-family="Inter" font-size="11" font-weight="800" fill="#DC4B36">agua!</text>
-              </g>
-            </svg>
-          </div>
-          <div class="txt">
-            <span class="prob">El problema</span>
-            <h3>Hay una fuga de agua o se corta la luz y no estás.</h3>
-            <p class="sol">Te llega un aviso al teléfono.</p>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="4 de 5">
-          <div class="ilus">
-            <svg viewBox="0 0 300 220" aria-hidden="true">
-              <rect x="60" y="70" width="150" height="130" rx="8" fill="#22304F"/>
-              <path d="M50 80 L135 24 L220 80" fill="none" stroke="#2F416A" stroke-width="10" stroke-linejoin="round"/>
-              <rect x="80" y="100" width="40" height="34" rx="4" fill="#FFC27A" class="parpadea"/>
-              <rect x="150" y="100" width="40" height="34" rx="4" fill="#FFC27A" class="brilla"/>
-              <rect x="118" y="150" width="34" height="50" rx="4" fill="#33466F"/>
-              <rect x="226" y="140" width="48" height="60" rx="8" fill="#E8894A"/>
-              <rect x="240" y="128" width="20" height="14" rx="4" fill="none" stroke="#E8894A" stroke-width="4"/>
-              <path d="M232 160 H268" stroke="#2A1608" stroke-width="3"/>
-            </svg>
-          </div>
-          <div class="txt">
-            <span class="prob">El problema</span>
-            <h3>Sales de vacaciones y la casa queda sola.</h3>
-            <p class="sol">Las luces se prenden y apagan a ciertas horas, como si hubiera alguien.</p>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="5 de 5">
-          <div class="ilus">
-            <svg viewBox="0 0 300 220" aria-hidden="true">
-              <rect x="50" y="30" width="110" height="170" rx="6" fill="#22304F"/>
-              <rect x="62" y="42" width="86" height="158" rx="4" fill="#33466F"/>
-              <circle cx="136" cy="124" r="5" fill="#E8894A"/>
-              <rect x="150" y="80" width="12" height="40" rx="3" fill="#E9EEF7"/>
-              <circle cx="156" cy="70" r="12" fill="none" stroke="#E8894A" stroke-width="3" class="onda"/>
-              <circle cx="156" cy="70" r="12" fill="none" stroke="#E8894A" stroke-width="3" class="onda d2"/>
-              <g class="vibra">
-                <rect x="196" y="58" width="74" height="132" rx="14" fill="#0B1120" stroke="#E8894A" stroke-width="3"/>
-                <rect x="204" y="78" width="58" height="40" rx="6" fill="#1C2740"/>
-                <circle cx="233" cy="92" r="7" fill="#70809B"/><rect x="223" y="100" width="20" height="14" rx="6" fill="#70809B"/>
-                <text x="233" y="144" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#E9EEF7">Puerta</text>
-                <text x="233" y="158" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#E9EEF7">abierta</text>
-              </g>
-            </svg>
-          </div>
-          <div class="txt">
-            <span class="prob">El problema</span>
-            <h3>Quieres saber si alguien llegó a tu casa.</h3>
-            <p class="sol">Si se abre la puerta, te llega un aviso al celular.</p>
-          </div>
-        </article>
-
-      </div>
-      <div class="controles">
-        <button class="flecha" id="ant" aria-label="Ejemplo anterior">←</button>
-        <div class="puntos" id="puntos"></div>
-        <button class="flecha" id="sig" aria-label="Ejemplo siguiente">→</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 3. CÓMO FUNCIONA (animación) ============ -->
-<section class="flujo">
-  <div class="wrap">
-    <div class="centro aparece">
-      <span class="kicker">Cómo funciona</span>
-      <h2>Así de simple</h2>
-      <p class="bajada">Un ejemplo: te levantas de noche y pasas por el pasillo.</p>
-    </div>
-    <div class="cadena" id="cadena">
-      <div class="eslabon" data-i="0">
-        <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></div>
-        <h3>1. El sensor lo nota</h3>
-        <p>Un aparato chico en la pared nota que pasaste.</p>
-      </div>
-      <div class="cable"><i></i></div>
-      <div class="eslabon" data-i="1">
-        <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><rect x="9" y="13" width="6" height="5" rx="1"/></svg></div>
-        <h3>2. Tu casa lo procesa</h3>
-        <p>Un dispositivo que queda en tu casa decide qué hacer: prender una luz, avisarte.</p>
-      </div>
-      <div class="cable"><i></i></div>
-      <div class="eslabon" data-i="2">
-        <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
-        <h3>3. La luz se prende sola</h3>
-        <p>Sin buscar el interruptor. Y si algo requiere tu atención, te llega el aviso al celular.</p>
-      </div>
-    </div>
-    <p class="nota-flujo aparece"><b>Todo pasa dentro de tu casa.</b> Por eso no hay mensualidad y las luces siguen funcionando aunque se caiga internet.</p>
-  </div>
-</section>
-
-<!-- ============ 4. QUÉ INSTALAMOS ============ -->
-<section id="servicios">
-  <div class="wrap">
-    <div class="aparece">
-      <span class="kicker">Qué instalamos</span>
-      <h2>Partes con lo que necesitas y sumas más cuando quieras</h2>
-      <p class="bajada">No hay que romper muros ni hacer obras.</p>
-    </div>
-    <div class="grid">
-      <div class="card aparece">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
-        <h3>Luces que se manejan solas</h3>
-        <p>Prende y apaga desde el celular, a una hora fija o cuando oscurece.</p>
-        <details class="mas"><summary>¿Cómo funciona?</summary>
-          <p>Ponemos un aparato pequeño dentro de la caja del interruptor que ya tienes, o directo en la lámpara. El interruptor sigue funcionando igual que siempre; además puedes manejar la luz desde el celular o dejarla programada.</p>
-        </details>
-      </div>
-      <div class="card aparece d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-        <h3>Sensores que te avisan</h3>
-        <p>Te llega un aviso al celular si se abre una puerta, hay movimiento, hay una fuga de agua o se corta la luz.</p>
-        <details class="mas"><summary>¿Cómo funciona?</summary>
-          <p>Son aparatos chicos, a pila y sin cables, que se pegan en la puerta, la pared o el piso. Tú eliges quiénes reciben los avisos: tú, tu pareja, tus hijos.</p>
-        </details>
-      </div>
-      <div class="card aparece">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></div>
-        <h3>Cámaras sin pagar todos los meses</h3>
-        <p>Mira tu casa en vivo desde el celular y, si quieres, deja grabado lo que pasa.</p>
-        <details class="mas"><summary>¿Cómo funciona?</summary>
-          <p>Tienes dos opciones: <b>solo mirar en vivo</b>, o <b>mirar y grabar</b> para revisar después lo que pasó. Si eliges grabar, sumamos un equipo de grabación que queda dentro de tu casa.</p>
-          <p>Muchas cámaras cobran todos los meses por guardar los videos en internet. Con las nuestras todo queda en tu casa, así que no pagas nada al mes.</p>
-        </details>
-      </div>
-      <div class="card aparece d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div>
-        <h3>Todo en una sola aplicación</h3>
-        <p>Luces, sensores y cámaras juntos en tu celular: el Panel Samadot. <a href="#simulador" style="color:var(--cobre);font-weight:700">Pruébalo aquí abajo ↓</a></p>
-        <details class="mas"><summary>¿Qué tiene de distinto?</summary>
-          <p>En vez de una aplicación distinta para cada aparato, ves toda la casa en un solo lugar. Cada persona de la familia tiene su propio usuario. Funciona en un dispositivo que queda instalado en tu casa, no en una empresa de afuera.</p>
-        </details>
-      </div>
-    </div>
-    <div class="adicionales">
-      <h3>También te ayudamos con</h3>
-      <ul>
-        <li><b>Asesoría de redes WiFi</b><span>Si la señal no llega a toda la casa, te orientamos para mejorarla.</span></li>
-        <li><b>Estudio de compatibilidad</b><span>¿Ya compraste aparatos inteligentes? Vemos cuáles se pueden sumar.</span></li>
-        <li><b>Tu panel desde fuera de casa</b><span>Mira y maneja tu casa desde cualquier lugar, de forma segura.</span></li>
-        <li><b>Cámaras que graban</b><span>Un equipo de grabación que queda dentro de tu casa.</span></li>
-        <li><b>Mantención anual</b><span>Revisamos equipos, pilas y automatizaciones una vez al año.</span></li>
-      </ul>
-      <p>Se cotizan aparte. <a href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20quiero%20saber%20de%20los%20servicios%20adicionales.">Pregúntanos por WhatsApp</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 5. SIMULADOR ============ -->
-<section class="sim-sec" id="simulador">
-  <div class="wrap">
-    <div class="centro aparece">
-      <span class="kicker">Pruébalo</span>
-      <h2>Así se ve tu casa en el Panel Samadot</h2>
-      <p class="bajada">Toca las luces, cambia el modo y usa los botones para ver qué pasa cuando ocurre algo.</p>
-    </div>
-
-    <div class="sim-top">
-      <div class="selector-vista" role="tablist" aria-label="Ver en">
-        <button id="verCel" class="on" role="tab" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>En el celular</button>
-        <button id="verPc" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>En el computador</button>
-      </div>
-    </div>
-
-    <div class="sim-cuerpo">
-      <div class="marco cel" id="marco">
-        <div class="borde">
-          <div class="barra"><i></i><i></i><i></i><span>Panel Samadot · tu casa</span></div>
-          <div class="app" id="app">
-            <div class="toast" id="toast" role="status" aria-live="polite"><div class="ic" id="toastIc">🔔</div><div><b id="toastT">—</b><small id="toastS">—</small></div></div>
-
-            <div class="app-head">
-              <div class="tit">Casa</div>
-              <div class="modos" id="modos">
-                <span class="lbl">Modos</span>
-                <button data-modo="casa" title="En casa" aria-label="Modo en casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
-                <button data-modo="noche" title="Noche" aria-label="Modo noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-                <button data-modo="fuera" title="Fuera de casa" aria-label="Modo fuera de casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.8-3.3 7.9-7 9.8-3.7-1.9-7-5-7-9.8V6z"/></svg></button>
-                <button data-modo="off" title="Desactivar alertas" aria-label="Desactivar alertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/></svg></button>
-              </div>
-              <span class="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>Administración</span>
-            </div>
-            <p class="modo-txt" id="modoTxt"></p>
-            <div class="banner" id="banner"><span class="dot"></span><span id="bannerTxt"></span></div>
-
-            <div class="app-main" id="appMain">
-              <div class="col">
-                <div class="bloque" data-sec="clima" style="--o:1">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg>Clima<small id="appHora">21:40</small></h3>
-                  <div class="clima"><div class="grados">14°</div><div><b>Despejado</b><small>Región del Maule</small></div></div>
-                  <div class="clima-det"><div>72%<span>Humedad</span></div><div>9 km/h<span>Viento</span></div><div>13°<span>Sensación</span></div></div>
-                </div>
-                <div class="bloque" data-sec="camaras" style="--o:3">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg>Cámaras</h3>
-                  <div class="camara" id="camara">
-                    <svg class="escena" viewBox="0 0 320 180" aria-hidden="true">
-                      <rect width="320" height="180" fill="#2A3347"/>
-                      <rect y="120" width="320" height="60" fill="#3A4358"/>
-                      <rect x="200" y="30" width="70" height="100" fill="#4A3A2C"/>
-                      <circle cx="258" cy="84" r="3" fill="#C9A227"/>
-                      <rect x="30" y="40" width="90" height="60" fill="#1C2333" stroke="#55607A" stroke-width="3"/>
-                      <rect id="camLuz" x="150" y="20" width="24" height="10" rx="3" fill="#55607A"/>
-                      <g class="persona"><circle cx="40" cy="92" r="11" fill="#11151F"/><rect x="28" y="104" width="24" height="44" rx="10" fill="#11151F"/></g>
-                    </svg>
-                    <span class="vivo">EN VIVO</span>
-                    <span class="nombre">Entrada</span>
-                    <span class="reloj" id="camReloj">21:40:00</span>
-                  </div>
-                </div>
-                <div class="bloque" data-sec="historial" style="--o:7">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historial</h3>
-                  <div class="historial" id="historial"><p class="vacio">Sin novedades. Usa los botones para simular algo.</p></div>
-                </div>
-              </div>
-              <div class="col">
-                <div class="bloque" data-sec="luces" style="--o:2">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Dispositivos</h3>
-                  <div class="luces" id="luces"></div>
-                </div>
-                <div class="bloque" data-sec="temp" style="--o:4">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0Z"/></svg>Temperatura</h3>
-                  <div class="sensores" id="temps"></div>
-                </div>
-                <div class="bloque" data-sec="mov" style="--o:5">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 3v3M7 12l3-4 4 1 3 4"/></svg>Movimiento</h3>
-                  <div class="sensores" id="movs"></div>
-                </div>
-                <div class="bloque" data-sec="agua" style="--o:6">
-                  <h3 class="blq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3Z"/></svg>Agua</h3>
-                  <div class="sensores" id="aguas"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="base"></div>
+        <div class="controles" hidden>
+          <button class="ctl sonido destacar" type="button" data-accion="sonido"></button>
+          <button class="ctl" type="button" data-accion="pausa"></button>
         </div>
       </div>
 
+      <div class="esc-resto">
+        <p>En un minuto y medio: la luz que se prende sola en la mañana, el aviso de una fuga en la tarde, la entrada iluminada al atardecer y todo apagado a la hora de dormir. Con las mismas lámparas y los mismos interruptores de siempre.</p>
+        <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20el%20video%20y%20quiero%20cotizar%20para%20mi%20casa.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
+          Quiero esto en mi casa
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEGOCIO ===================== -->
+  <section class="seccion negocio" id="negocio" aria-labelledby="t-negocio">
+    <div class="wrap">
+      <div class="grilla">
+        <div class="lado">
+          <header class="cab">
+            <p class="kicker"><span class="num">II.</span>Para tu negocio</p>
+            <h2 id="t-negocio">Almacén, oficina, consulta, taller o bodega. <em>Lo mismo, con horario de local.</em></h2>
+            <p class="entrada">Las luces, la puerta y la bodega se ocupan solas de lo de todos los días. Tú te enteras de lo importante, estés donde estés.</p>
+          </header>
+          <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20para%20mi%20negocio.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
+            Cotizar para mi negocio
+          </a>
+        </div>
+        <div>
+          <ol class="casos">
+            <li><h3>La vitrina y el letrero</h3><p>Se prenden al oscurecer y se apagan a la hora que tú digas. Nadie tiene que volver a apagarlos.</p></li>
+            <li><h3>A la hora de cierre</h3><p>El local queda vigilando solo. Si se abre la puerta o hay movimiento, te llega un aviso al celular.</p></li>
+            <li><h3>Fugas y cortes de luz</h3><p>Te enteras de una fuga de agua o de un corte de luz aunque sea domingo y el local esté cerrado.</p></li>
+            <li><h3>La bodega</h3><p>Si la temperatura o la humedad se salen del rango que tú defines, te avisa. Para la mercadería que no puede pasar calor ni humedad.</p></li>
+            <li><h3>Cámaras y encargados</h3><p>Cámaras sin mensualidad, con lo grabado guardado en el mismo local. Cada encargado tiene su usuario y tú decides quién recibe los avisos.</p></li>
+          </ol>
+          <p class="letra-fina">El aviso de corte de luz necesita una batería de respaldo. Manejar el local desde afuera es un servicio adicional y se cotiza aparte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CÓMO FUNCIONA ===================== -->
+  <section class="seccion" id="como-funciona" aria-labelledby="t-funciona">
+    <div class="wrap">
+      <header class="cab">
+        <p class="kicker"><span class="num">III.</span>Cómo funciona</p>
+        <h2 id="t-funciona">Así de simple</h2>
+        <p class="entrada">Un ejemplo: te levantas de noche y pasas por el pasillo.</p>
+      </header>
+
+      <ol class="pasos">
+        <li class="paso">
+          <svg viewBox="0 0 280 200" role="img" aria-label="Dibujo: un sensor chico pegado en la pared nota que alguien pasa.">
+            <g fill="none" stroke="#18202F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 22c1 40-1 92 1 150"/>
+              <path d="M22 172c60 1 150-2 240 1"/>
+              <rect x="66" y="62" width="30" height="40" rx="7"/>
+              <circle cx="81" cy="78" r="5.5"/>
+            </g>
+            <g fill="none" stroke="#B4561C" stroke-width="2.2" stroke-linecap="round">
+              <path d="M112 66c9 8 9 22 0 30"/>
+              <path d="M128 56c16 14 16 38 0 50"/>
+              <path d="M145 46c22 20 23 52 0 70"/>
+            </g>
+            <g fill="#18202F" opacity=".8">
+              <ellipse cx="170" cy="160" rx="7" ry="4" transform="rotate(-12 170 160)"/>
+              <ellipse cx="196" cy="150" rx="7" ry="4" transform="rotate(-12 196 150)"/>
+              <ellipse cx="222" cy="161" rx="7" ry="4" transform="rotate(-12 222 161)"/>
+              <ellipse cx="248" cy="151" rx="7" ry="4" transform="rotate(-12 248 151)"/>
+            </g>
+          </svg>
+          <h3><span>1.</span>El sensor lo nota</h3>
+          <p>Un aparato chico, a pila y sin cables, pegado en la pared, nota que pasaste.</p>
+        </li>
+        <li class="flecha" aria-hidden="true">
+          <svg viewBox="0 0 46 46"><path d="M6 24c10-2 22 1 32-1M29 14c4 4 7 7 10 9-3 3-6 6-9 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </li>
+        <li class="paso">
+          <svg viewBox="0 0 280 200" role="img" aria-label="Dibujo: una casa con un equipo pequeño adentro, que decide qué hacer.">
+            <g fill="none" stroke="#18202F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M40 96 141 28l100 67"/>
+              <path d="M58 84c-1 30 1 60 0 88h167c1-30-1-58 1-89"/>
+              <path d="M22 172c60 1 150-2 240 1"/>
+              <rect x="104" y="112" width="74" height="42" rx="8"/>
+              <path d="M118 154v8M164 154v8"/>
+            </g>
+            <circle cx="164" cy="126" r="5" fill="#B4561C"/>
+            <path d="M118 126h26" stroke="#18202F" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="none" stroke="#B4561C" stroke-width="2" stroke-linecap="round" opacity=".9">
+              <path d="M178 100c6-6 13-6 19 0"/>
+              <path d="M184 90c10-9 21-9 31 0"/>
+            </g>
+          </svg>
+          <h3><span>2.</span>Tu casa lo procesa</h3>
+          <p>Un equipo que queda en tu casa decide qué hacer: prender una luz, avisarte.</p>
+        </li>
+        <li class="flecha" aria-hidden="true">
+          <svg viewBox="0 0 46 46"><path d="M6 24c10-2 22 1 32-1M29 14c4 4 7 7 10 9-3 3-6 6-9 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </li>
+        <li class="paso">
+          <svg viewBox="0 0 280 200" role="img" aria-label="Dibujo: una lámpara de techo encendida y un celular que recibe un aviso.">
+            <path d="M74 64h76l30 108H44z" fill="#B4561C" opacity=".16"/>
+            <g fill="none" stroke="#18202F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 18c80 1 170-1 246 1"/>
+              <path d="M112 19v24"/>
+              <path d="M84 64c2-14 13-22 28-22s26 8 28 22z"/>
+              <path d="M22 172c60 1 150-2 240 1"/>
+              <rect x="200" y="86" width="50" height="86" rx="9"/>
+            </g>
+            <rect x="207" y="100" width="36" height="14" rx="4" fill="#B4561C"/>
+            <path d="M150 112c14 6 30 4 46-6" fill="none" stroke="#B4561C" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 7"/>
+          </svg>
+          <h3><span>3.</span>La luz se prende sola</h3>
+          <p>Sin buscar el interruptor. Y si algo requiere tu atención, te llega el aviso al celular.</p>
+        </li>
+      </ol>
+
+      <div class="internet">
+        <p class="linea-punteada"><svg viewBox="0 0 72 12" aria-hidden="true"><path d="M2 6h68" stroke="#B4561C" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 8"/></svg>Internet, solo para los avisos</p>
+        <p class="grande">Todo pasa dentro de tu casa. Por eso no hay mensualidad y las luces siguen funcionando aunque se caiga internet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUÉ INSTALAMOS ===================== -->
+  <section class="seccion" id="instalamos" aria-labelledby="t-instalamos" style="padding-top:0">
+    <div class="wrap">
+      <header class="cab">
+        <p class="kicker"><span class="num">IV.</span>Qué instalamos</p>
+        <h2 id="t-instalamos">Partes con lo que necesitas <em>y sumas más cuando quieras</em></h2>
+        <p class="entrada">No hay que romper muros ni hacer obras.</p>
+      </header>
+
+      <div class="equipos">
+        <article class="equipo">
+          <h3>Luces que se manejan solas</h3>
+          <p>Prende y apaga desde el celular, a una hora fija o cuando oscurece.</p>
+          <details class="mas"><summary>¿Cómo funciona?</summary>
+            <p>Ponemos un aparato pequeño dentro de la caja del interruptor que ya tienes, o directo en la lámpara. El interruptor sigue funcionando igual que siempre; además puedes manejar la luz desde el celular o dejarla programada.</p>
+          </details>
+        </article>
+        <article class="equipo">
+          <h3>Sensores que te avisan</h3>
+          <p>Te llega un aviso al celular si se abre una puerta, hay movimiento, hay una fuga de agua o se corta la luz.</p>
+          <details class="mas"><summary>¿Cómo funciona?</summary>
+            <p>Son aparatos chicos, a pila y sin cables, que se pegan en la puerta, la pared o el piso. Tú eliges quiénes reciben los avisos: tú, tu pareja, tus hijos.</p>
+          </details>
+        </article>
+        <article class="equipo">
+          <h3>Cámaras sin pagar todos los meses</h3>
+          <p>Mira tu casa en vivo desde el celular y, si quieres, deja grabado lo que pasa.</p>
+          <details class="mas"><summary>¿Cómo funciona?</summary>
+            <p>Tienes dos opciones: solo mirar en vivo, o mirar y grabar para revisar después lo que pasó. Si eliges grabar, sumamos un equipo de grabación que queda dentro de tu casa.</p>
+            <p>Muchas cámaras cobran todos los meses por guardar los videos en internet. Con las nuestras todo queda en tu casa, así que no pagas nada al mes.</p>
+          </details>
+        </article>
+        <article class="equipo">
+          <h3>Todo en una sola aplicación</h3>
+          <p>Luces, sensores y cámaras juntos en tu celular: el Panel Samadot.</p>
+          <details class="mas"><summary>¿Qué tiene de distinto?</summary>
+            <p>En vez de una aplicación distinta para cada aparato, ves toda la casa en un solo lugar. Cada persona de la familia tiene su propio usuario. Funciona en un dispositivo que queda instalado en tu casa, no en una empresa de afuera.</p>
+          </details>
+        </article>
+      </div>
+
+      <details class="extras">
+        <summary><span>También te ayudamos con…<small>Servicios que se cotizan aparte</small></span></summary>
+        <ul>
+          <li><b>Asesoría de redes WiFi</b><span>Si la señal no llega a toda la casa, te orientamos para mejorarla.</span></li>
+          <li><b>Estudio de compatibilidad</b><span>¿Ya compraste aparatos inteligentes? Vemos cuáles se pueden sumar.</span></li>
+          <li><b>Tu panel desde fuera de casa</b><span>Mira y maneja tu casa desde cualquier lugar, de forma segura.</span></li>
+          <li><b>Cámaras que graban</b><span>Un equipo de grabación que queda dentro de tu casa.</span></li>
+          <li><b>Mantención anual</b><span>Revisamos equipos, pilas y automatizaciones una vez al año.</span></li>
+        </ul>
+        <div class="pie">
+          <a class="btn btn-linea" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20tengo%20una%20consulta.">Pregúntanos por WhatsApp</a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== POR QUÉ ===================== -->
+  <section class="seccion porque" id="por-que" aria-labelledby="t-porque">
+    <div class="wrap">
+      <header class="cab">
+        <p class="kicker"><span class="num">V.</span>Por qué Samadot</p>
+        <h2 id="t-porque">Pagas una vez <em>y es tuyo</em></h2>
+        <p class="entrada">Sin letra chica y sin tener que saber de tecnología.</p>
+      </header>
+      <ol class="razones">
+        <li><h3>Sin mensualidades ni contrato</h3><p>Los equipos los pagas una sola vez y son tuyos. A nosotros solo nos pagas el servicio. No firmas permanencia.</p></li>
+        <li><h3>Sigue funcionando si se cae internet</h3><p>Las luces y los horarios funcionan igual. Internet solo hace falta para que te lleguen los avisos al celular.</p></li>
+        <li><h3>Los interruptores de siempre siguen funcionando</h3><p>Quien no quiera usar el celular, no tiene que aprender nada: la casa se usa como siempre.</p></li>
+        <li><h3>Te enseñamos en tu casa</h3><p>A todos los que viven contigo, con calma. Y las dudas por WhatsApp no tienen costo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== CÓMO TRABAJAMOS ===================== -->
+  <section class="seccion" id="como-trabajamos" aria-labelledby="t-trabajo" style="padding-top:0">
+    <div class="wrap">
+      <header class="cab">
+        <p class="kicker"><span class="num">VI.</span>Cómo trabajamos</p>
+        <h2 id="t-trabajo">Cuatro pasos <em>y listo</em></h2>
+      </header>
+      <ol class="trabajo">
+        <li><p class="cuando">Hoy</p><h3>Nos escribes</h3><p>Cuéntanos qué te preocupa o qué te gustaría. Respondemos el mismo día hábil.</p></li>
+        <li><p class="cuando">En 3 días, la propuesta</p><h3>Conocemos tu casa</h3><p>Puede ser en persona o por videollamada, como te acomode. Si vamos a tu casa, el valor de la visita lo conversamos antes. En 3 días te mandamos una propuesta con precio cerrado.</p></li>
+        <li><p class="cuando">Un día</p><h3>Instalamos</h3><p>Dejamos todo funcionando y les enseñamos a usarlo.</p></li>
+        <li><p class="cuando">6 meses de garantía</p><h3>Te acompañamos</h3><p>Y te seguimos ayudando por WhatsApp, también después de la garantía.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== PREGUNTAS ===================== -->
+  <section class="seccion preguntas" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="wrap">
+      <div class="grilla">
+        <div class="lado">
+          <header class="cab">
+            <p class="kicker"><span class="num">VII.</span>Preguntas</p>
+            <h2 id="t-preguntas">Lo que más <em>nos preguntan</em></h2>
+          </header>
+          <p>¿Tu duda no está aquí? Escríbenos, sin compromiso.</p>
+          <a class="btn btn-linea" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20tengo%20una%20consulta.">Hacer una pregunta</a>
+        </div>
+        <div class="faq">
+          <details><summary>¿Cuánto cuesta?</summary><p>Depende de tu casa o tu negocio y de lo que quieras. La cotización es gratis y te damos un precio cerrado antes de partir. Si hace falta ir a tu casa, el valor de la visita lo conversamos antes.</p></details>
+          <details><summary>¿Qué zonas atienden?</summary><p>Toda la Región del Maule. El traslado va incluido en la cotización, para que sepas el total antes.</p></details>
+          <details><summary>¿Cuánto demora la instalación?</summary><p>Una casa normal queda lista en un día. Desde que nos escribes, en 3 días tienes la propuesta, y la instalación se agenda según cuándo estén los equipos.</p></details>
+          <details><summary>¿Quién compra los equipos?</summary><p>Tú. Los equipos los pagas tú y son tuyos: te damos la lista exacta y, si prefieres, te ayudamos con la compra. Nosotros solo cobramos el servicio, sin arriendos ni contratos.</p></details>
+          <details><summary>¿Necesito internet?</summary><p>Para lo de todos los días, no: luces y horarios funcionan igual. Internet solo hace falta para que te lleguen los avisos al celular.</p></details>
+          <details><summary>¿Qué pasa si se corta la luz?</summary><p>Cuando vuelve, el sistema se reconecta solo. Con una batería de respaldo, además te avisa del corte y de cuando vuelve.</p></details>
+          <details><summary>¿Lo podrá usar alguien que casi no usa el celular?</summary><p>Sí. Los interruptores siguen funcionando como siempre, así que puede seguir usando la casa como lo hace hoy. Y le enseñamos a usar lo demás con calma.</p></details>
+          <details><summary>¿Hay que romper muros? ¿Sirve si arriendo?</summary><p>No hay obras ni cables nuevos, así que sirve si arriendas: si te cambias, los equipos se sacan y te los llevas.</p></details>
+          <details><summary>¿Y después de los 6 meses de garantía?</summary><p>Todo sigue funcionando igual y sin pagar nada. Las dudas por WhatsApp siguen sin costo. Solo se cobra una visita por una falla que no venga de nuestra instalación, y te decimos el precio antes.</p></details>
+          <details><summary>¿Es una alarma?</summary><p>No, es domótica: tu casa automatizada para el día a día. Además te avisa al celular, a ti y a quien tú elijas, si se abre una puerta o hay movimiento. No hay guardias ni central de monitoreo; si necesitas vigilancia las 24 horas, lo indicado es una alarma con monitoreo.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CIERRE ===================== -->
+  <section class="cierre" id="contacto" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <svg class="perro" aria-hidden="true"><use href="#perro"/></svg>
+      <h2 id="t-cierre">¿Conversamos?</h2>
+      <p class="entrada">Cuéntanos de tu casa o de tu negocio y te orientamos gratis, sin compromiso.</p>
       <div class="acciones">
-        <h3>Simula lo que pasa en tu casa</h3>
-        <p>Toca un botón y mira cómo responde el panel.</p>
-        <button data-sim="noche"><span class="e">🌆</span>Está oscureciendo</button>
-        <button data-sim="agua"><span class="e">💧</span>Hay una fuga de agua</button>
-        <button data-sim="corte"><span class="e">⚡</span>Se corta la luz</button>
-        <button data-sim="puerta"><span class="e">🚪</span>Alguien abre la puerta</button>
-        <button data-sim="reset"><span class="e">↺</span>Volver a empezar</button>
-        <p class="pista-txt">Toca <b>Está oscureciendo</b> y mira cómo se prende sola la luz de la entrada.</p>
+        <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="btn btn-linea" href="tel:+56963365302">Llamar al +56 9 6336 5302</a>
       </div>
+      <p class="quienes">Samadot es un emprendimiento de la Región del Maule. La misma persona que te responde por WhatsApp es la que va a tu casa o a tu negocio, instala y te enseña a usarlo. Sin call center ni intermediarios.</p>
+      <ul class="contacto">
+        <li>Lunes a sábado, 9:00 a 20:00</li>
+        <li><a href="mailto:samadotchile@gmail.com">samadotchile@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/samadotchile/">@samadotchile</a></li>
+      </ul>
     </div>
-    <p class="sim-nota">Simulación con fines ilustrativos. Lo que ves en tu panel depende de los equipos que instales.</p>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ============ 6. POR QUÉ SAMADOT ============ -->
-<section>
+<footer class="pie-pagina">
   <div class="wrap">
-    <div class="aparece">
-      <span class="kicker">Por qué Samadot</span>
-      <h2>Pagas una vez y es tuyo</h2>
-      <p class="bajada">Sin letra chica y sin tener que saber de tecnología.</p>
-    </div>
-    <div class="razones">
-      <div class="razon aparece"><div class="chk">✓</div><h3>Sin mensualidades</h3>
-        <details class="mas"><summary>Ver más</summary><p>Los equipos los pagas una sola vez y son tuyos. A nosotros solo nos pagas el servicio. No hay cobro mensual ni arriendo, ni ahora ni después.</p></details></div>
-      <div class="razon aparece d1"><div class="chk">✓</div><h3>Sin contrato</h3>
-        <details class="mas"><summary>Ver más</summary><p>No firmas permanencia. No hay multa por salir, porque no hay de qué salir.</p></details></div>
-      <div class="razon aparece d2"><div class="chk">✓</div><h3>Sigue funcionando si se cae internet</h3>
-        <details class="mas"><summary>Ver más</summary><p>Las luces y los horarios funcionan igual. Internet solo hace falta para que te lleguen los avisos al celular.</p></details></div>
-      <div class="razon aparece"><div class="chk">✓</div><h3>Los interruptores de siempre siguen funcionando</h3>
-        <details class="mas"><summary>Ver más</summary><p>Quien no quiera usar el celular, no tiene que aprender nada: la casa se usa como siempre.</p></details></div>
-      <div class="razon aparece d1"><div class="chk">✓</div><h3>Te enseñamos en tu casa</h3>
-        <details class="mas"><summary>Ver más</summary><p>A ti y a todos los que viven contigo, con calma y las veces que haga falta.</p></details></div>
-      <div class="razon aparece d2"><div class="chk">✓</div><h3>Dudas por WhatsApp, sin costo</h3>
-        <details class="mas"><summary>Ver más</summary><p>Si algo no te queda claro, nos escribes y te respondemos el mismo día hábil.</p></details></div>
-    </div>
+    <span class="marca-pie"><svg class="perro" aria-hidden="true"><use href="#perro"/></svg><b>SAMA<i>DOT</i></b></span>
+    <span>© 2026 Samadot · Domótica en la Región del Maule</span>
+    <span>Imágenes referenciales</span>
   </div>
-</section>
+</footer>
 
-<!-- ============ 7. QUIÉNES SOMOS ============ -->
-<section class="quienes" id="quienes">
-  <div class="wrap quienes-grid">
-    <div class="quienes-sello" aria-hidden="true">
-      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60 26 L92 52 V92 H28 V52 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="70" r="7" fill="currentColor"/><path d="M45 58 Q60 44 75 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-    </div>
-    <div>
-      <span class="kicker">Quiénes somos</span>
-      <h2>Somos de la Región del Maule</h2>
-      <p class="bajada">Samadot es un emprendimiento local. La misma persona que te responde por WhatsApp es la que va a tu casa, instala y te enseña a usarlo. Sin call center ni intermediarios.</p>
-      <!-- FOTO PENDIENTE: cuando haya foto de la instalación o de quien atiende, va aquí (y se
-           cambia el sello de la izquierda por la foto). -->
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIOS (listo para cuando existan; no inventar ninguno). Para activarlo, quitar los
-     comentarios y poner el texto real con permiso del cliente.
-<section class="testimonios">
-  <div class="wrap">
-    <span class="kicker">Lo que dicen</span>
-    <h2>Casas que ya usan Samadot</h2>
-    <blockquote><p>«…»</p><cite>Nombre, comuna</cite></blockquote>
-  </div>
-</section>
--->
-
-<!-- ============ 8. CÓMO TRABAJAMOS ============ -->
-<section id="como">
-  <div class="wrap">
-    <div class="centro aparece">
-      <span class="kicker">Cómo trabajamos</span>
-      <h2>Cuatro pasos y listo</h2>
-      <p class="bajada">&nbsp;</p>
-    </div>
-    <ol class="pasos">
-      <li class="aparece"><h3>Nos escribes</h3><p>Cuéntanos qué te preocupa o qué te gustaría. Respondemos el mismo día hábil.</p></li>
-      <li class="aparece d1"><h3>Conocemos tu casa</h3><p>Puede ser en persona o por videollamada, como te acomode. Si vamos a tu casa, el valor de la visita lo conversamos antes. En 3 días te mandamos una propuesta con precio cerrado.</p></li>
-      <li class="aparece d2"><h3>Instalamos en un día</h3><p>Dejamos todo funcionando y les enseñamos a usarlo.</p></li>
-      <li class="aparece d3"><h3>Te acompañamos</h3><p>6 meses de garantía y te seguimos ayudando por WhatsApp.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 9. PREGUNTAS ============ -->
-<section class="faq" id="preguntas">
-  <div class="wrap">
-    <div class="centro aparece">
-      <span class="kicker">Preguntas</span>
-      <h2>Lo que más nos preguntan</h2>
-      <p class="bajada">&nbsp;</p>
-    </div>
-    <div class="faq-lista">
-      <details><summary>¿Cuánto cuesta?</summary><p>Depende de tu casa y de lo que quieras. La cotización es gratis y te damos un precio cerrado antes de partir. Si hace falta ir a tu casa, el valor de la visita lo conversamos antes.</p></details>
-      <details><summary>¿Qué zonas atienden?</summary><p>Toda la Región del Maule. El traslado va incluido en la cotización, para que sepas el total antes.</p></details>
-      <details><summary>¿Cuánto demora la instalación?</summary><p>Una casa normal queda lista en un día. Desde que nos escribes, en 3 días tienes la propuesta, y la instalación se agenda según cuándo estén los equipos.</p></details>
-      <details><summary>¿Quién compra los equipos?</summary><p>Tú. Los equipos los pagas tú y son tuyos: te damos la lista exacta y, si prefieres, te ayudamos con la compra. Nosotros solo cobramos el servicio, sin arriendos ni contratos.</p></details>
-      <details><summary>¿Tengo que pagar algo todos los meses?</summary><p>No. Pagas una vez y listo.</p></details>
-      <details><summary>¿Necesito internet?</summary><p>Para lo de todos los días, no: luces y horarios funcionan igual. Internet solo hace falta para que te lleguen los avisos al celular.</p></details>
-      <details><summary>¿Qué pasa si se corta la luz?</summary><p>Cuando vuelve, el sistema se reconecta solo. Con una batería de respaldo, además te avisa del corte y de cuando vuelve.</p></details>
-      <details><summary>¿Lo podrá usar alguien que casi no usa el celular?</summary><p>Sí. Los interruptores siguen funcionando como siempre, así que puede seguir usando la casa como lo hace hoy. Y le enseñamos a usar lo demás con calma.</p></details>
-      <details><summary>¿Hay que romper muros o hacer obras?</summary><p>No. Todo funciona sin cables nuevos.</p></details>
-      <details><summary>¿Sirve si arriendo?</summary><p>Sí. No hay obras, y si te cambias, los equipos se sacan y te los llevas.</p></details>
-      <details><summary>¿Y después de los 6 meses de garantía?</summary><p>Todo sigue funcionando igual y sin pagar nada. Las dudas por WhatsApp siguen sin costo. Solo se cobra una visita por una falla que no venga de nuestra instalación, y te decimos el precio antes.</p></details>
-      <details><summary>¿Es una alarma?</summary><p>No, es domótica: tu casa automatizada para el día a día. Además te avisa al celular, a ti y a quien tú elijas, si se abre una puerta o hay movimiento. No hay guardias ni central de monitoreo; si necesitas vigilancia las 24 horas, lo indicado es una alarma con monitoreo.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 10. CONTACTO ============ -->
-<section class="contacto" id="contacto">
-  <div class="wrap">
-    <h2 class="aparece">¿Tienes dudas? Pregúntanos sin compromiso</h2>
-    <p class="bajada aparece">Cuéntanos de tu casa y te orientamos gratis.</p>
-    <div class="ctas aparece">
-      <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20tengo%20una%20duda.">Escribir por WhatsApp</a>
-      <a class="btn btn-sec" href="tel:+56963365302">Llamar al +56 9 6336 5302</a>
-    </div>
-    <div class="datos">
-      <span>Lunes a sábado, 9:00 a 20:00</span>
-      <a href="mailto:samadotchile@gmail.com">samadotchile@gmail.com</a>
-      <a href="https://www.instagram.com/samadotchile/">@samadotchile</a>
-    </div>
-  </div>
-</section>
-<footer>© 2026 Samadot · Domótica en la Región del Maule</footer>
-
-<a class="wa-flota" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg>
-</a>
+<div class="barra-wa" id="barra-wa">
+  <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar.">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
+    Escríbenos por WhatsApp
+  </a>
+</div>
 
 <script>
+// La barra de WhatsApp aparece en el celular cuando ya pasaste la portada,
+// y se esconde al llegar al cierre (ahí ya están los botones grandes) y
+// mientras se ve el video (taparía los subtítulos).
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var dos = function (n) { return (n < 10 ? '0' : '') + n; };
-  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-
-  /* ---- reloj compartido (portada + simulador) ---- */
-  function horaTxt(d) { return dos(d.getHours()) + ':' + dos(d.getMinutes()); }
-  function tic() {
-    var d = new Date();
-    $('#heroHora').textContent = horaTxt(d);
-    $('#heroFecha').textContent = DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
-    $('#appHora').textContent = DIAS[d.getDay()] + ' · ' + horaTxt(d);
-    $('#camReloj').textContent = horaTxt(d) + ':' + dos(d.getSeconds());
-  }
-  tic(); setInterval(tic, 1000);
-
-  /* ---- portada: avisos que van llegando ---- */
-  var HERO = [
-    { ic: '💡', t: 'Luz de la entrada encendida', s: 'Se prendió sola al oscurecer' },
-    { ic: '🌙', t: 'Luces del living apagadas', s: 'Según tu horario de las 23:00' },
-    { ic: '💧', t: 'Fuga de agua en la cocina', s: 'Samadot · ahora' },
-    { ic: '🔌', t: 'Se cortó la luz en la casa', s: 'Samadot · ahora' }
-  ];
-  var hi = 0, notifs = $('#heroNotifs');
-  function heroPaso() {
-    var n = HERO[hi % HERO.length]; hi++;
-    var el = document.createElement('div');
-    el.className = 'notif';
-    el.innerHTML = '<div class="ic">' + n.ic + '</div><div><b>' + n.t + '</b><small>' + n.s + '</small></div>';
-    notifs.insertBefore(el, notifs.firstChild);
-    while (notifs.children.length > 3) notifs.removeChild(notifs.lastChild);
-  }
-  heroPaso(); heroPaso();
-  if (!reduce) setInterval(heroPaso, 3200);
-
-  /* ---- carrusel: sin avance automático ---- */
-  var pista = $('#pista'), slides = $$('.slide', pista), puntos = $('#puntos'), actual = 0;
-  slides.forEach(function (s, i) {
-    var b = document.createElement('button');
-    b.setAttribute('aria-label', 'Ir al ejemplo ' + (i + 1));
-    b.addEventListener('click', function () { ir(i); });
-    puntos.appendChild(b);
-  });
-  function ir(i) {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    pista.scrollTo({ left: slides[i].offsetLeft - pista.offsetLeft - (pista.clientWidth - slides[i].clientWidth) / 2, behavior: 'smooth' });
-  }
-  function marcar() {
-    var centro = pista.scrollLeft + pista.clientWidth / 2, mejor = 0, dist = 1e9;
-    slides.forEach(function (s, i) {
-      var c = s.offsetLeft - pista.offsetLeft + s.clientWidth / 2, dd = Math.abs(c - centro);
-      if (dd < dist) { dist = dd; mejor = i; }
-    });
-    actual = mejor;
-    $$('button', puntos).forEach(function (b, i) { b.classList.toggle('on', i === actual); });
-    $('#ant').disabled = actual === 0;
-    $('#sig').disabled = actual === slides.length - 1;
-  }
-  $('#ant').addEventListener('click', function () { ir(actual - 1); });
-  $('#sig').addEventListener('click', function () { ir(actual + 1); });
-  pista.addEventListener('scroll', function () { clearTimeout(pista._t); pista._t = setTimeout(marcar, 60); });
-  window.addEventListener('resize', marcar);
-  marcar();
-
-  /* ---- aparición al bajar ---- */
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
-    }, { threshold: .15 });
-    $$('.aparece').forEach(function (el) { io.observe(el); });
-  } else {
-    $$('.aparece').forEach(function (el) { el.classList.add('visto'); });
-  }
-
-  /* ---- cómo funciona: la señal recorre la cadena ---- */
-  var esl = $$('#cadena .eslabon'), cables = $$('#cadena .cable'), corriendo = false;
-  function cadena() {
-    if (corriendo) return; corriendo = true;
-    esl.forEach(function (e) { e.classList.remove('activo'); });
-    cables.forEach(function (c) { c.classList.remove('va'); void c.offsetWidth; });
-    esl[0].classList.add('activo');
-    setTimeout(function () { cables[0].classList.add('va'); }, 500);
-    setTimeout(function () { esl[1].classList.add('activo'); }, 1400);
-    setTimeout(function () { cables[1].classList.add('va'); }, 1900);
-    setTimeout(function () { esl[2].classList.add('activo'); }, 2800);
-    setTimeout(function () { corriendo = false; }, 4800);
-  }
-  if ('IntersectionObserver' in window && !reduce) {
-    var bucle = null;
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { cadena(); bucle = setInterval(cadena, 5200); }
-        else { clearInterval(bucle); }
-      });
-    }, { threshold: .4 }).observe($('#cadena'));
-  } else { esl.forEach(function (e) { e.classList.add('activo'); }); }
-
-  /* =================== SIMULADOR =================== */
-  var marco = $('#marco');
-  var E = {};
-  function inicial() {
-    E = {
-      modo: 'casa',
-      luces: [
-        { n: 'Living', on: true }, { n: 'Cocina', on: false },
-        { n: 'Dormitorio', on: false }, { n: 'Entrada', on: false }
-      ],
-      puerta: 'Cerrada', mov: 'Sin movimiento', agua: 'Seco', energia: 'Normal'
-    };
-  }
-  var TXT_MODO = {
-    casa: 'En casa: te avisa solo de fugas y cortes de luz.',
-    noche: 'Noche: si se abre una puerta, te avisa y prende la luz de la entrada.',
-    fuera: 'Fuera de casa: te avisa de cualquier puerta o movimiento.',
-    off: 'Alertas desactivadas: no te llegan avisos de puertas ni movimiento.'
-  };
-  function fila(n, v, st, esVal) {
-    return '<div class="sensor ' + (st || '') + '"><span class="pto"></span><div><b>' + n + '</b>' + (esVal ? '' : '<small>' + v + '</small>') + '</div>' + (esVal ? '<span class="val">' + v + '</span>' : '') + '</div>';
-  }
-  var BULBO = '<svg class="bulbo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" fill="currentColor" fill-opacity=".15"/></svg>';
-
-  function pintar() {
-    $$('#modos button').forEach(function (b) { b.classList.toggle('on', b.dataset.modo === E.modo); });
-    $('#modoTxt').textContent = TXT_MODO[E.modo];
-    $('#luces').innerHTML = E.luces.map(function (l, i) {
-      return '<button class="luz' + (l.on ? ' on' : '') + '" data-luz="' + i + '"><div class="fila">' + BULBO + '<span class="sw"></span></div>' + l.n + '<small>' + (l.on ? 'Encendida' : 'Apagada') + '</small></button>';
-    }).join('');
-    $('#temps').innerHTML = fila('Living', '21,4°', '', true) + fila('Dormitorio', '19,8°', '', true);
-    $('#movs').innerHTML = fila('Puerta principal', E.puerta, E.puerta === 'Abierta' ? 'alerta' : '') +
-      fila('Pasillo', E.mov, E.mov !== 'Sin movimiento' ? 'aviso' : '');
-    $('#aguas').innerHTML = fila('Cocina', E.agua, E.agua !== 'Seco' ? 'alerta' : '');
-    var ban = E.energia !== 'Normal' ? 'Se cortó la luz en la casa' : (E.agua !== 'Seco' ? 'Fuga de agua en la cocina' : (E.puerta === 'Abierta' && E.modo === 'fuera' ? 'Puerta principal abierta' : ''));
-    $('#banner').classList.toggle('ve', !!ban); $('#bannerTxt').textContent = ban;
-    var entrada = E.luces[3].on;
-    $('#camLuz').setAttribute('fill', entrada ? '#FFC27A' : '#55607A');
-    $('#camara svg rect').setAttribute('fill', entrada ? '#3A4560' : '#2A3347');
-  }
-
-  var tt = null;
-  function avisar(ic, t, s, clase) {
-    $('#toastIc').textContent = ic; $('#toastT').textContent = t; $('#toastS').textContent = s;
-    var toast = $('#toast'); toast.classList.remove('ve'); void toast.offsetWidth; toast.classList.add('ve');
-    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('ve'); }, 3800);
-    if (marco.classList.contains('cel')) { marco.classList.remove('vibrando'); void marco.offsetWidth; marco.classList.add('vibrando'); }
-    registrar(t, clase);
-  }
-  function registrar(t, clase) {
-    var h = $('#historial'), vac = $('.vacio', h); if (vac) vac.remove();
-    var el = document.createElement('div'); el.className = 'ev ' + (clase || '');
-    el.innerHTML = '<time>' + horaTxt(new Date()) + '</time><span>' + t + '</span>';
-    h.insertBefore(el, h.firstChild);
-  }
-
-  /* una sola pantalla: se baja hasta el bloque y se resalta */
-  function seccion(id) {
-    var main = $('#appMain'), blq = $('#app .bloque[data-sec="' + id + '"]');
-    $$('#app .bloque').forEach(function (b) { b.classList.remove('foco'); });
-    if (!blq) { main.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    var top = blq.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 10;
-    main.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    blq.classList.add('foco'); setTimeout(function () { blq.classList.remove('foco'); }, 2200);
-  }
-
-  $('#app').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.modo) {
-      E.modo = b.dataset.modo; pintar();
-      var nom = { casa: 'En casa', noche: 'Noche', fuera: 'Fuera de casa', off: 'Alertas desactivadas' }[E.modo];
-      registrar('Modo cambiado a «' + nom + '»', 'cobre');
-    } else if (b.dataset.luz) {
-      var l = E.luces[+b.dataset.luz]; l.on = !l.on; pintar();
-      registrar('Luz ' + l.n.toLowerCase() + (l.on ? ' encendida' : ' apagada'));
-    }
-  });
-
-  function verCamara() {
-    var cam = $('#camara'); cam.classList.remove('paso'); void cam.offsetWidth; cam.classList.add('paso');
-    setTimeout(function () { cam.classList.remove('paso'); }, 3600);
-  }
-
-  $$('.acciones button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var s = b.dataset.sim;
-      if (s === 'puerta') {
-        E.puerta = 'Abierta'; E.mov = 'Movimiento ahora';
-        if (E.modo === 'noche') E.luces[3].on = true;
-        pintar(); verCamara();
-        if (E.modo === 'casa' || E.modo === 'off') { registrar('Se abrió la puerta principal'); seccion('camaras'); }
-        else if (E.modo === 'noche') { avisar('🚪', 'Se abrió la puerta principal', 'Se prendió la luz de la entrada', 'rojo'); seccion('camaras'); }
-        else { avisar('🚨', '¡Puerta abierta y no hay nadie en casa!', 'Toca para ver la cámara de la entrada', 'rojo'); seccion('camaras'); }
-        setTimeout(function () { E.puerta = 'Cerrada'; E.mov = 'Sin movimiento'; pintar(); }, 6000);
-      } else if (s === 'agua') {
-        E.agua = '¡Agua detectada!'; pintar(); seccion('agua');
-        avisar('💧', 'Fuga de agua en la cocina', 'Revisa debajo del lavaplatos', 'rojo');
-      } else if (s === 'noche') {
-        /* El panel prende la luz a la hora del atardecer, pero NO manda aviso
-           por eso: queda solo en el historial, sin notificación ni vibración. */
-        E.luces[3].on = true; pintar(); seccion('luces');
-        registrar('Luz entrada encendida sola al oscurecer', 'cobre');
-      } else if (s === 'corte') {
-        E.energia = 'Sin luz'; pintar(); seccion('arriba');
-        avisar('⚡', 'Se cortó la luz en tu casa', 'Te avisamos cuando vuelva', 'rojo');
-        setTimeout(function () {
-          E.energia = 'Normal'; pintar();
-          avisar('✅', 'Volvió la luz', 'Los equipos se están reconectando', 'cobre');
-        }, 5000);
-      } else if (s === 'reset') {
-        inicial(); pintar(); seccion('arriba');
-        $('#historial').innerHTML = '<p class="vacio">Sin novedades. Usa los botones para simular algo.</p>';
-      }
-      if (window.innerWidth < 900) marco.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
-
-  /* celular / computador */
-  function vista(v) {
-    marco.className = 'marco ' + v;
-    $('#verCel').classList.toggle('on', v === 'cel'); $('#verCel').setAttribute('aria-selected', v === 'cel');
-    $('#verPc').classList.toggle('on', v === 'pc'); $('#verPc').setAttribute('aria-selected', v === 'pc');
-    $('#appMain').scrollTop = 0;
-  }
-  $('#verCel').addEventListener('click', function () { vista('cel'); });
-  $('#verPc').addEventListener('click', function () { vista('pc'); });
-
-  inicial(); pintar();
+  var barra = document.getElementById('barra-wa');
+  if (!barra || !('IntersectionObserver' in window)) return;
+  var portada = document.querySelector('.portada');
+  var cierre = document.getElementById('contacto');
+  var video = document.querySelector('.esc-video');
+  var pasoPortada = false, enCierre = false, enVideo = false;
+  function pintar() { barra.classList.toggle('ver', pasoPortada && !enCierre && !enVideo); }
+  new IntersectionObserver(function (e) { pasoPortada = !e[0].isIntersecting; pintar(); }).observe(portada);
+  new IntersectionObserver(function (e) { enCierre = e[0].isIntersecting; pintar(); }).observe(cierre);
+  if (video) new IntersectionObserver(function (e) { enVideo = e[0].isIntersecting; pintar(); }).observe(video);
 })();
-</script>
 
-<script>
-/* Botón flotante de WhatsApp: oculto mientras se ve la portada, que ya tiene sus botones */
+// Video «Un día»: parte solo y sin sonido cuando queda a la vista, y se pausa
+// al salir. Sin sonido porque los navegadores no dejan partir solo un video con
+// sonido; trae los subtítulos pegados, así que se entiende igual.
+// «Verlo con sonido» lo vuelve al principio (la primera vez) para escuchar todo.
+// Con «reducir movimiento» o «ahorro de datos» no parte solo: queda «Ver el video».
+// Sin JavaScript quedan los controles normales del navegador.
 (function () {
-  var f = document.querySelector('.wa-flota'), h = document.querySelector('.hero');
-  if (!f || !h || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (e) { f.classList.toggle('oculto', e[0].isIntersecting); }, { threshold: 0.25 }).observe(h);
+  var v = document.getElementById('video-dia');
+  if (!v || !('IntersectionObserver' in window)) return;
+  var caja = v.closest('.esc-video');
+  var pantalla = caja.querySelector('.pantalla');
+  var grande = caja.querySelector('.play-grande');
+  var controles = caja.querySelector('.controles');
+  var bSonido = caja.querySelector('[data-accion="sonido"]');
+  var bPausa = caja.querySelector('[data-accion="pausa"]');
+  var avance = caja.querySelector('.avance');
+  var linea = avance.querySelector('span');
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var parlante = '<path fill="currentColor" d="M3.5 9.2h3.6L12 5.3v13.4l-4.9-3.9H3.5z"/>';
+  var ico = {
+    sonido: svg(parlante + '<path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    mudo: svg(parlante + '<path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    play: svg('<path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>'),
+    pausa: svg('<path fill="currentColor" d="M7 5h3.6v14H7zm6.4 0H17v14h-3.6z"/>'),
+    otra: svg('<path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+  };
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches ||
+               !!(navigator.connection && navigator.connection.saveData);
+  var pausadoAMano = false, yaConSonido = false;
+
+  v.removeAttribute('controls');
+  v.muted = true;
+  pantalla.classList.add('con-js');
+  controles.hidden = false;
+  avance.hidden = false;
+
+  function reproducir() {
+    var p = v.play();
+    if (p && p.catch) p.catch(pintar);   // el celular no lo dejó partir (ahorro de batería): queda el botón
+  }
+  function pintar() {
+    var empezado = v.currentTime > 0.5 && !v.ended;
+    grande.hidden = !v.paused;
+    grande.innerHTML = v.ended ? ico.otra + 'Ver de nuevo'
+      : empezado ? ico.play + 'Seguir viendo'
+      : ico.play + 'Ver el video <span style="font-weight:400">· 1:25</span>';
+    bPausa.innerHTML = !v.paused ? ico.pausa + '<span>Pausar</span>'
+      : v.ended ? ico.otra + '<span>De nuevo</span>'
+      : ico.play + '<span>Reproducir</span>';
+    bSonido.innerHTML = v.muted ? ico.sonido + '<span>Verlo con sonido</span>' : ico.mudo + '<span>Silenciar</span>';
+    bSonido.classList.toggle('destacar', v.muted);
+  }
+  function alternar() {
+    if (v.paused) { pausadoAMano = false; if (v.ended) v.currentTime = 0; reproducir(); }
+    else { pausadoAMano = true; v.pause(); }
+  }
+
+  ['play', 'pause', 'ended', 'volumechange'].forEach(function (n) { v.addEventListener(n, pintar); });
+  v.addEventListener('timeupdate', function () {
+    if (v.duration) linea.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
+  });
+  v.addEventListener('click', alternar);
+  bPausa.addEventListener('click', alternar);
+  grande.addEventListener('click', function () {
+    pausadoAMano = false;
+    if (v.ended) v.currentTime = 0;
+    if (v.currentTime < 1) { v.muted = false; yaConSonido = true; }   // lo pidió a mano desde el inicio: con sonido
+    reproducir();
+  });
+  bSonido.addEventListener('click', function () {
+    if (!v.muted) { v.muted = true; return; }
+    v.muted = false;
+    if (!yaConSonido) { yaConSonido = true; v.currentTime = 0; }       // la primera vez, desde el principio
+    pausadoAMano = false;
+    reproducir();
+  });
+
+  // A la vista (60 %): parte. Casi fuera (menos de 30 %): pausa, sin contarlo como pausa a mano.
+  new IntersectionObserver(function (e) {
+    var r = e[0].intersectionRatio;
+    if (r >= 0.6) { if (!quieto && !pausadoAMano && v.paused && !v.ended) reproducir(); }
+    else if (r < 0.3 && !v.paused) v.pause();
+  }, { threshold: [0, 0.3, 0.6] }).observe(pantalla);
+
+  // Cuando falta poco para llegar, empieza a cargar (no antes: pesa 4,5 MB). Recién después
+  // de que la persona empieza a bajar: en el computador el video queda cerca de la primera
+  // pantalla y se bajaba entero apenas abrir la página, aunque nadie lo fuera a ver.
+  if (!quieto) addEventListener('scroll', function () {
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { v.preload = 'auto'; o.disconnect(); }
+    }, { rootMargin: '600px 0px' }).observe(pantalla);
+  }, { passive: true, once: true });
+
+  pintar();
 })();
 </script>
 <script type="application/ld+json">
@@ -1263,10 +1032,10 @@ section:not(.flujo) .kicker:not(.zona) { color: #AD5219; }
   "@type": "HomeAndConstructionBusiness",
   "name": "Samadot",
   "alternateName": "Samadot Domótica",
-  "description": "Domótica para el hogar en la Región del Maule. Luces que se prenden solas, sensores que te avisan al celular y cámaras sin mensualidad. Pagas una vez, sin contrato.",
+  "description": "Domótica para tu casa o tu negocio en la Región del Maule: luces que se prenden solas, avisos al celular si hay una fuga o se abre la puerta, y cámaras sin mensualidad. Pagas una sola vez y sin contrato.",
   "url": "https://samadot.cl/",
-  "image": "https://samadot.cl/og-2026-08.png",
-  "logo": "https://samadot.cl/og-2026-08.png",
+  "image": "https://samadot.cl/og-2026-11.png",
+  "logo": "https://samadot.cl/img/logo-512.png",
   "email": "samadotchile@gmail.com",
   "telephone": "+56963365302",
   "priceRange": "$$",
@@ -1312,7 +1081,7 @@ section:not(.flujo) .kicker:not(.zona) { color: #AD5219; }
       "name": "¿Cuánto cuesta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Depende de tu casa y de lo que quieras. La cotización es gratis y te damos un precio cerrado antes de partir. Si hace falta ir a tu casa, el valor de la visita lo conversamos antes."
+        "text": "Depende de tu casa o tu negocio y de lo que quieras. La cotización es gratis y te damos un precio cerrado antes de partir. Si hace falta ir a tu casa, el valor de la visita lo conversamos antes."
       }
     },
     {
@@ -1341,14 +1110,6 @@ section:not(.flujo) .kicker:not(.zona) { color: #AD5219; }
     },
     {
       "@type": "Question",
-      "name": "¿Tengo que pagar algo todos los meses?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Pagas una vez y listo."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "¿Necesito internet?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1373,18 +1134,10 @@ section:not(.flujo) .kicker:not(.zona) { color: #AD5219; }
     },
     {
       "@type": "Question",
-      "name": "¿Hay que romper muros o hacer obras?",
+      "name": "¿Hay que romper muros? ¿Sirve si arriendo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Todo funciona sin cables nuevos."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Sirve si arriendo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. No hay obras, y si te cambias, los equipos se sacan y te los llevas."
+        "text": "No hay obras ni cables nuevos, así que sirve si arriendas: si te cambias, los equipos se sacan y te los llevas."
       }
     },
     {
@@ -1420,8 +1173,8 @@ section:not(.flujo) .kicker:not(.zona) { color: #AD5219; }
   document.head.appendChild(s);
 
   function origen(a) {
-    if (a.classList.contains('wa-flota')) return 'boton-flotante';
-    if (a.closest('header, nav')) return 'barra-superior';
+    if (a.classList.contains('wa-flota') || a.closest('.barra-wa')) return 'boton-flotante';
+    if (a.closest('header.cabecera, body > header, nav')) return 'barra-superior';
     var sec = a.closest('section[id]');
     return sec ? sec.id : 'otro';
   }

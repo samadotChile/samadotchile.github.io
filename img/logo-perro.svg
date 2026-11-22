@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- v1.9.1: ícono del panel (pantalla de inicio del celular). Fondo a sangre y el perro
+       del logo Samadot dentro de la zona segura (80 % central), así sirve también como
+       ícono «maskable» de Android, que lo recorta en círculo o en gota. -->
+  <g transform="translate(43 8) scale(1.78)">
+    <path d="M64 76 C36 82 26 122 32 152 C36 174 52 186 64 178 C74 171 76 148 73 122 C71 102 71 86 64 76 Z" fill="#7A4A2B"/>
+    <path d="M176 76 C204 82 214 122 208 152 C204 174 188 186 176 178 C166 171 164 148 167 122 C169 102 169 86 176 76 Z" fill="#7A4A2B"/>
+    <ellipse cx="120" cy="118" rx="62" ry="66" fill="#C4854F"/>
+    <path d="M106 54 C106 92 103 112 97 132 L143 132 C137 112 134 92 134 54 C130 51 110 51 106 54 Z" fill="#F7F3EC"/>
+    <ellipse cx="120" cy="150" rx="42" ry="31" fill="#F7F3EC"/>
+    <ellipse cx="93" cy="112" rx="8.5" ry="10" fill="#2B1D14"/>
+    <ellipse cx="147" cy="112" rx="8.5" ry="10" fill="#2B1D14"/>
+    <circle cx="96" cy="109" r="2.6" fill="#fff" opacity=".9"/>
+    <circle cx="150" cy="109" r="2.6" fill="#fff" opacity=".9"/>
+    <path d="M104 137 Q120 129 136 137 Q137 149 120 158 Q103 149 104 137 Z" fill="#1B1B1E"/>
+    <path d="M120 158 L120 165 M120 165 Q111 172 103 167 M120 165 Q129 172 137 167" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M75 179 Q120 206 165 179 L160 199 Q120 222 80 199 Z" fill="#2E3542" stroke="#EDE6DA" stroke-opacity=".6" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="120" cy="213" r="18" fill="#ffffff" stroke="#E07B39" stroke-width="4.5"/>
+    <circle cx="120" cy="219.5" r="3.8" fill="#E07B39"/>
+    <path d="M110.5 212.5 Q120 203.5 129.5 212.5 M105 206.5 Q120 192.5 135 206.5" stroke="#E07B39" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
