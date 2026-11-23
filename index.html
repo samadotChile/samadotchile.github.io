@@ -144,7 +144,27 @@ h1, h2, h3 {
   .cabecera .btn .largo { display: none; }
 }
 @media (min-width: 1000px) {
-  .nav { display: flex; gap: 4px; margin-left: auto; }
+  /* menú en cápsula: las 4 secciones en un solo marco, con separadores (Hugo, 22-11) */
+  .nav { display: flex; gap: 0; margin-left: auto; padding: 4px; border: 1px solid var(--linea); border-radius: 999px; background: var(--blanco); }
+  .nav a { min-height: 40px; padding: 0 18px; border-radius: 999px; position: relative; color: var(--tinta); white-space: nowrap; }
+  .nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; height: 16px; margin-top: -8px; width: 1px; background: var(--linea); }
+  .nav a:hover { background: var(--papel-2); text-decoration: none; }
+  /* con el menú no cabe la frase junto al logo: todo se partía en dos líneas («Un / día»).
+     La región sigue en la portada y en el pie. */
+  .marca span { display: none; }
+  .cabecera .btn { white-space: nowrap; }
+}
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .cabecera .btn .largo { display: none; }
+}
+/* tablet: el botón se partía en dos líneas («Escríbenos por / WhatsApp»). En una sola línea, y corto donde
+   no cabe largo; la frase de la región queda en dos líneas (Hugo, 22-11) */
+@media (min-width: 600px) and (max-width: 999px) {
+  .cabecera .btn { white-space: nowrap; }
+  .marca span { text-wrap: balance; }   /* «Domótica en la / Región del Maule», no «Maule» solo */
+}
+@media (min-width: 600px) and (max-width: 719px) {
+  .cabecera .btn .largo { display: none; }
 }
 
 /* ---------- portada ---------- */
