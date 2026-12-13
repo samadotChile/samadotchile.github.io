@@ -22,6 +22,9 @@
 <meta name="twitter:image" content="https://samadot.cl/og-2026-11.png">
 <meta name="theme-color" content="#F3EEE5">
 <link rel="icon" href="img/logo-perro.svg" type="image/svg+xml">
+<!-- 12-12-2026: el título es lo más grande de la primera pantalla en el celular; sus dos letras se piden de inmediato -->
+<link rel="preload" href="fuentes/newsreader-normal-web.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/newsreader-italic-web.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: 'Newsreader';
@@ -776,6 +779,36 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   .packs { padding-top: 40px; }
 }
 
+/* ===== ajustes 12-12-2026 (revisión de canales) ===== */
+/* letra de respaldo con las medidas de Newsreader: mientras carga la letra de la web, Georgia se ve del
+   mismo ancho (la cursiva de Georgia es 10 % más ancha y partía el título en otra línea: la foto saltaba
+   70 px al cargar, CLS 0,136 en computador). Solo afecta ese instante; lo que se ve al final no cambia. */
+@font-face { font-family: 'Newsreader respaldo'; font-style: normal; src: local('Georgia'); size-adjust: 101%; }
+@font-face { font-family: 'Newsreader respaldo'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 90.3%; }
+:root { --serif: 'Newsreader', 'Newsreader respaldo', Georgia, 'Times New Roman', serif; }
+/* computador: en un notebook (1366×768) el título ocupaba 5 líneas y el botón de WhatsApp y los
+   precios quedaban fuera de la primera pantalla. Solo computador: el celular no cambia. */
+@media (min-width: 920px) {
+  .portada { padding-top: clamp(28px, 4.5vh, 72px); }
+  .portada h1 { font-size: clamp(46px, min(5.4vw, 8.4vh), 86px); margin: 14px 0 22px; }
+  .portada .bajada { margin-bottom: 26px; }
+}
+/* celular y tablet: el teléfono del simulador va antes de los botones, para que se vea qué cambia
+   al tocar un evento, y el botón flotante de WhatsApp se esconde mientras está a la vista.
+   El computador no cambia. */
+@media (max-width: 919px) {
+  .panel .wrap { gap: 0; }
+  .panel .panel-txt { display: contents; }
+  .panel .cab { order: 1; }
+  .panel .panel-tel { order: 2; margin-bottom: 32px; }
+  .panel .sim-lbl { order: 3; }
+  .panel .sim-evt { order: 4; }
+  .panel .panel-pts { order: 5; }
+  .panel .panel-txt > .btn { order: 6; justify-self: start; }
+  .wa-flota { transition: background-color .2s, transform .2s, opacity .2s, visibility .2s; }
+  .wa-flota.junto-al-sim { opacity: 0; visibility: hidden; transform: translateY(12px); }
+}
+
 </style>
 </head>
 <body>
@@ -836,8 +869,8 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           <a class="btn btn-linea" href="tel:+56963365302">Llamar</a>
         </div>
         <div class="precio-rapido" aria-label="Precios desde">
-          <a href="#precios"><small>Pack Nube</small><b>$80.280</b></a>
-          <a href="#precios"><small>Pack Local</small><b>$366.940</b></a>
+          <a href="#precios"><small>Pack Nube</small><b>$79.980</b></a>
+          <a href="#precios"><small>Pack Local</small><b>$366.640</b></a>
           <a class="ver" href="#precios">Ver precios ↓</a>
         </div>
         <ul class="tranquilo">
@@ -904,12 +937,12 @@ footer.pie-pagina b i { color: var(--cobre-c); }
         <ul class="lineas">
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h.01"/></svg></span><span class="n">Equipo central</span><span class="v">$24.290</span></li>
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span><span class="n">Luz con relé mini</span><span class="v">$15.990</span></li>
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span><span class="n">Sensor de movimiento</span><span class="v">$15.000</span></li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span><span class="n">Sensor de movimiento</span><span class="v">$14.700</span></li>
         </ul>
         <dl class="suma">
-          <div><dt>Costo de los equipos <small>los compramos nosotros</small></dt><dd>$55.280</dd></div>
+          <div><dt>Costo de los equipos <small>los compramos nosotros</small></dt><dd>$54.980</dd></div>
           <div><dt>Instalación <em class="oferta">Oferta</em></dt><dd><s>$43.000</s> $25.000</dd></div>
-          <div class="total"><dt>Total</dt><dd>$80.280</dd></div>
+          <div class="total"><dt>Total</dt><dd>$79.980</dd></div>
         </dl>
         <a class="btn btn-pack" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20me%20interesa%20el%20Pack%20Nube.">Quiero este pack</a>
       </article>
@@ -923,14 +956,14 @@ footer.pie-pagina b i { color: var(--cobre-c); }
         <ul class="lineas">
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="n">Equipo del Panel Samadot</span><span class="v">$222.970</span></li>
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span><span class="n"><b>2 ×</b> Luces con relé mini</span><span class="v">$31.980</span></li>
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span><span class="n">Sensor de movimiento</span><span class="v">$15.000</span></li>
+          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span><span class="n">Sensor de movimiento</span><span class="v">$14.700</span></li>
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16M14 12h.01"/></svg></span><span class="n">Sensor de puerta o ventana</span><span class="v">$11.990</span></li>
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></span><span class="n">Cámara de interior</span><span class="v">$35.000</span></li>
         </ul>
         <dl class="suma">
-          <div><dt>Costo de los equipos <small>los compramos nosotros</small></dt><dd>$316.940</dd></div>
+          <div><dt>Costo de los equipos <small>los compramos nosotros</small></dt><dd>$316.640</dd></div>
           <div><dt>Instalación <em class="oferta">Oferta</em></dt><dd><s>$71.000</s> $50.000</dd></div>
-          <div class="total"><dt>Total</dt><dd>$366.940</dd></div>
+          <div class="total"><dt>Total</dt><dd>$366.640</dd></div>
         </dl>
         <a class="btn btn-pack" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20me%20interesa%20el%20Pack%20Local.">Quiero este pack</a>
       </article>
@@ -943,7 +976,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           <thead><tr><th scope="col">Dispositivo</th><th scope="col">Equipo</th><th scope="col">Instalación</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>Luz con relé mini</th><td>$15.990</td><td class="sv">$5.000</td></tr>
-            <tr><th scope="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span>Sensor de movimiento</th><td>$15.000</td><td class="sv">$3.000</td></tr>
+            <tr><th scope="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span>Sensor de movimiento</th><td>$14.700</td><td class="sv">$3.000</td></tr>
             <tr><th scope="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16M14 12h.01"/></svg></span>Sensor de puerta o ventana</th><td>$11.990</td><td class="sv">$3.000</td></tr>
             <tr><th scope="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></span>Cámara de interior</th><td>$35.000</td><td class="sv">$5.000</td></tr>
             <tr><th scope="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></span>Cámara de exterior</th><td>$50.000</td><td class="sv">según montaje</td></tr>
@@ -956,6 +989,40 @@ footer.pie-pagina b i { color: var(--cobre-c); }
       <div class="cierre-precios">
         <p class="letra-fina">El costo de los equipos es el que nos cobra el proveedor y puede cambiar según stock. La oferta de instalación es válida por lanzamiento. Te confirmamos el valor final después de ver tu casa o tu negocio.</p>
         <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20los%20precios%20y%20quiero%20cotizar.">Quiero cotizar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CÓMO TRABAJAMOS (12-12: sube junto a los precios) ===================== -->
+  <section class="seccion" id="como-trabajamos" aria-labelledby="t-trabajo">
+    <div class="wrap">
+      <header class="cab">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2 id="t-trabajo">Cuatro pasos <em>y listo</em></h2>
+      </header>
+      <ol class="trabajo">
+        <li><p class="cuando">Hoy</p><h3>Nos escribes</h3><p>Cuéntanos qué te preocupa o qué te gustaría. Respondemos el mismo día hábil.</p></li>
+        <li><p class="cuando">En 3 días, la propuesta</p><h3>Conocemos tu casa</h3><p>Puede ser en persona o por videollamada, como te acomode. Si vamos a tu casa, el valor de la visita lo conversamos antes. En 3 días te mandamos una propuesta con precio cerrado.</p></li>
+        <li><p class="cuando">Un día</p><h3>Instalamos</h3><p>Dejamos todo funcionando y te enseñamos a usarlo.</p></li>
+        <li><p class="cuando">6 meses de garantía</p><h3>Te acompañamos</h3><p>Los cambios de configuración y el soporte son gratis durante la garantía. Y tus dudas por WhatsApp no tienen costo, ni durante ni después.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== RESPALDO: CERTIFICACIÓN (12-12: sube junto a los precios) ===================== -->
+  <section class="seccion respaldo" id="respaldo" aria-labelledby="t-respaldo">
+    <div class="wrap">
+      <div class="respaldo-caja">
+        <div class="sello" role="img" aria-label="Insignia: instalador SONOFF, nivel Bronce, empresa verificada">
+          <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 6 110 24v44c0 33-21 55-50 66C31 123 10 101 10 68V24z" fill="#fff" stroke="currentColor" stroke-width="5"/><path d="M60 22 96 35v33c0 24-15 40-36 49-21-9-36-25-36-49V35z" fill="#B9733B" opacity=".16"/><path d="m40 66 14 14 28-30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Nivel Bronce</b><small>Empresa verificada</small>
+        </div>
+        <div class="respaldo-txt">
+          <h2 id="t-respaldo">Instalador SONOFF, <em>nivel Bronce</em></h2>
+          <p>Samadot figura en el directorio oficial de instaladores de SONOFF con el nivel <b>Bronce</b> y como empresa verificada. Además, aprobó los cursos <b>Bronze</b> y <b>Silver</b> de su academia (01-10-2026).</p>
+          <p class="respaldo-nota">El nivel de instalador otorgado hoy es Bronce; los cursos aprobados son una formación aparte. Samadot es un instalador independiente: no es una oficina ni un representante de SONOFF.</p>
+          <a class="btn btn-linea" href="https://planner.sonoff.tech/find-installer" target="_blank" rel="noopener">Ver en el directorio oficial</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1063,6 +1130,28 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     }
   });
   reset();
+})();
+</script>
+<script>
+/* 12-12-2026: en celular y tablet, al simular un evento, el teléfono queda a la vista; y mientras el
+   simulador está en pantalla, el botón flotante de WhatsApp se esconde para no taparlo (CSS ≤ 919 px). */
+(function () {
+  var evt = document.querySelector('.sim-evt'), tel = document.getElementById('sim');
+  if (!evt || !tel || !window.matchMedia) return;
+  var angosta = window.matchMedia('(max-width: 919px)');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  evt.addEventListener('click', function (e) {
+    if (!angosta.matches || !e.target.closest('button')) return;
+    var r = tel.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) tel.scrollIntoView({ block: 'nearest', behavior: quieto.matches ? 'auto' : 'smooth' });
+  });
+  // el botón flotante está al final de la página: se busca cuando ya cargó todo
+  function vigilar() {
+    var flota = document.querySelector('.wa-flota');
+    if (!flota || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { flota.classList.toggle('junto-al-sim', es[0].isIntersecting); }, { threshold: 0.2 }).observe(tel);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilar); else vigilar();
 })();
 </script>
 
@@ -1263,7 +1352,8 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     </div>
   </section>
 
-  <!-- ===================== POR QUÉ ===================== -->
+
+  <!-- ===================== POR QUÉ SAMADOT (12-12: se mantiene en su lugar; lo citan publicaciones ya programadas) ===================== -->
   <section class="seccion porque" id="por-que" aria-labelledby="t-porque">
     <div class="wrap">
       <header class="cab">
@@ -1280,47 +1370,13 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     </div>
   </section>
 
-  <!-- ===================== CÓMO TRABAJAMOS ===================== -->
-  <section class="seccion" id="como-trabajamos" aria-labelledby="t-trabajo" style="padding-top:0">
-    <div class="wrap">
-      <header class="cab">
-        <p class="kicker"><span class="num">VI.</span>Cómo trabajamos</p>
-        <h2 id="t-trabajo">Cuatro pasos <em>y listo</em></h2>
-      </header>
-      <ol class="trabajo">
-        <li><p class="cuando">Hoy</p><h3>Nos escribes</h3><p>Cuéntanos qué te preocupa o qué te gustaría. Respondemos el mismo día hábil.</p></li>
-        <li><p class="cuando">En 3 días, la propuesta</p><h3>Conocemos tu casa</h3><p>Puede ser en persona o por videollamada, como te acomode. Si vamos a tu casa, el valor de la visita lo conversamos antes. En 3 días te mandamos una propuesta con precio cerrado.</p></li>
-        <li><p class="cuando">Un día</p><h3>Instalamos</h3><p>Dejamos todo funcionando y te enseñamos a usarlo.</p></li>
-        <li><p class="cuando">6 meses de garantía</p><h3>Te acompañamos</h3><p>Y te seguimos ayudando por WhatsApp, también después de la garantía.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===================== RESPALDO: CERTIFICACIÓN ===================== -->
-  <section class="seccion respaldo" id="respaldo" aria-labelledby="t-respaldo">
-    <div class="wrap">
-      <div class="respaldo-caja">
-        <div class="sello" role="img" aria-label="Insignia: instalador SONOFF, nivel Bronce, empresa verificada">
-          <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 6 110 24v44c0 33-21 55-50 66C31 123 10 101 10 68V24z" fill="#fff" stroke="currentColor" stroke-width="5"/><path d="M60 22 96 35v33c0 24-15 40-36 49-21-9-36-25-36-49V35z" fill="#B9733B" opacity=".16"/><path d="m40 66 14 14 28-30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <b>Nivel Bronce</b><small>Empresa verificada</small>
-        </div>
-        <div class="respaldo-txt">
-          <h2 id="t-respaldo">Instalador SONOFF, <em>nivel Bronce</em></h2>
-          <p>Samadot figura en el directorio oficial de instaladores de SONOFF con el nivel <b>Bronce</b> y como empresa verificada. Además, aprobó los cursos <b>Bronze</b> y <b>Silver</b> de su academia (01-10-2026).</p>
-          <p class="respaldo-nota">El nivel de instalador otorgado hoy es Bronce; los cursos aprobados son una formación aparte. Samadot es un instalador independiente: no es una oficina ni un representante de SONOFF.</p>
-          <a class="btn btn-linea" href="https://planner.sonoff.tech/find-installer" target="_blank" rel="noopener">Ver en el directorio oficial</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== PREGUNTAS ===================== -->
   <section class="seccion preguntas" id="preguntas" aria-labelledby="t-preguntas">
     <div class="wrap">
       <div class="grilla">
         <div class="lado">
           <header class="cab">
-            <p class="kicker"><span class="num">VII.</span>Preguntas</p>
+            <p class="kicker"><span class="num">VI.</span>Preguntas</p>
             <h2 id="t-preguntas">Lo que más <em>nos preguntan</em></h2>
           </header>
           <p>¿Tu duda no está aquí? Escríbenos, sin compromiso.</p>
