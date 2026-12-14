@@ -809,6 +809,33 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   .wa-flota.junto-al-sim { opacity: 0; visibility: hidden; transform: translateY(12px); }
 }
 
+/* retoques 13-12 (revisión de Hugo en el celular) */
+.bajada p + p { margin-top: .7em; }
+.bajada { margin-bottom: 22px; }
+.lema { font: italic 400 clamp(21px, 1.8vw, 24px)/1.3 var(--serif); color: var(--tinta); margin-bottom: 6px; }
+.invita { font-size: 17px; color: var(--tinta-2); margin-bottom: 16px; }
+.btn-doble { min-height: 64px; padding-top: 10px; padding-bottom: 10px; }
+.btn-doble span { display: grid; gap: 4px; text-align: left; }
+.btn-doble small { font: 500 14px/1.2 var(--sans); opacity: .95; }
+.sin-mensualidad { margin-top: 12px; font: 600 16px/1.3 var(--sans); color: var(--cobre-t); }
+.cab .entrada p + p { margin-top: .8em; }
+.cab .entrada .fuerte { color: var(--tinta); font-weight: 600; }
+.claridad { max-width: 46em; display: grid; gap: 8px; font-size: 17px; color: var(--tinta-2); }
+.trabajo li::before { content: none; }
+.trabajo .cuando { font: 700 14px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cobre-t); }
+@media (max-width: 919px) {
+  /* el panel va bajo la foto (donde estaba el texto), para no tapar al perro */
+  .portada .tel { display: block !important; position: relative; left: auto; bottom: auto; width: 250px; margin: 16px 0 0; }
+  .portada figure img { object-position: 50% 88%; }
+  .portada figcaption { display: none !important; }
+  /* «Sin mensualidades» en oscuro y la foto más abajo: en naranjo chocaba con el círculo naranjo de la foto */
+  .sin-mensualidad { color: var(--tinta); }
+  .portada .wrap { gap: 48px; }
+}
+@media (max-width: 719px) {
+  .trabajo li { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -859,12 +886,18 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     <div class="wrap">
       <div class="texto">
         <p class="kicker">Domótica para tu casa y tu negocio</p>
-        <h1 id="titulo">Tranquilidad y control en tu casa, <em>sin mensualidades ni contratos</em></h1>
-        <p class="bajada">Luces que se prenden solas, un aviso al celular si hay una fuga o se abre una puerta, y control de todo desde donde estés. En tu casa o en tu negocio. Lo instalamos nosotros.</p>
+        <h1 id="titulo">Más control. Más seguridad. <em>Menos preocupaciones.</em></h1>
+        <div class="bajada">
+          <p>Protege y automatiza tu hogar o negocio con soluciones inteligentes que hacen tu día a día más fácil y seguro.</p>
+          <p>Controla las luces y tus equipos desde el celular, mira si una puerta quedó abierta y recibe alertas en tiempo real, estés donde estés.</p>
+          <p>No necesitas saber de tecnología. Nosotros nos encargamos de todo: instalación, configuración y puesta en marcha.</p>
+        </div>
+        <p class="lema">Samadot: tecnología que trabaja para ti.</p>
+        <p class="invita">Escríbenos hoy y cotiza una solución a tu medida.</p>
         <div class="acciones">
-          <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20para%20mi%20casa.">
+          <a class="btn btn-wa btn-doble" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20para%20mi%20casa.">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
-            Pregúntanos por WhatsApp
+            <span><b>Quiero modernizar mi hogar</b><small>Cotiza gratis por WhatsApp</small></span>
           </a>
           <a class="btn btn-linea" href="tel:+56963365302">Llamar</a>
         </div>
@@ -873,9 +906,9 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           <a href="#precios"><small>Pack Local</small><b>$366.640</b></a>
           <a class="ver" href="#precios">Ver precios ↓</a>
         </div>
+        <p class="sin-mensualidad">Sin mensualidades ni contratos.</p>
         <ul class="tranquilo">
           <li>Respondemos el mismo día hábil</li>
-          <li>No necesitas saber de tecnología</li>
           <li>Lo dejamos funcionando en un día</li>
         </ul>
       </div>
@@ -923,8 +956,12 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     <div class="wrap">
       <header class="cab">
         <p class="kicker">Precios</p>
-        <h2 id="t-precios">Dos formas de partir, <em>y sumas lo que necesites</em></h2>
-        <p class="entrada">Nosotros compramos los equipos y te cobramos el costo de los equipos. Sumas la instalación y listo: pagas una sola vez, sin mensualidades ni contrato.</p>
+        <h2 id="t-precios">Dos formas de comenzar. <em>Tú decides hasta dónde llegar.</em></h2>
+        <div class="entrada">
+          <p>Puedes partir con un pack esencial, listo para usar, o crear una solución a medida según lo que necesites hoy en tu hogar o negocio. Y si más adelante quieres incorporar nuevas funciones, puedes ampliar tu sistema paso a paso, cuando tú quieras.</p>
+          <p>Nosotros nos encargamos de conseguir los equipos, instalarlos y dejarlos funcionando. Pagas únicamente el valor de los dispositivos y el servicio de instalación, de forma clara y transparente.</p>
+          <p class="fuerte">Un solo pago, sin mensualidades ni contratos forzosos.</p>
+        </div>
       </header>
       <div class="pack-grid">
       <article class="pack pack-nube" aria-labelledby="t-pack-nube">
@@ -987,7 +1024,11 @@ footer.pie-pagina b i { color: var(--cobre-c); }
       </article>
       </div>
       <div class="cierre-precios">
-        <p class="letra-fina">El costo de los equipos es el que nos cobra el proveedor y puede cambiar según stock. La oferta de instalación es válida por lanzamiento. Te confirmamos el valor final después de ver tu casa o tu negocio.</p>
+        <div class="claridad">
+          <p>Trabajamos con total claridad: pagas el valor de los equipos según los precios y disponibilidad de nuestros proveedores, más nuestra tarifa promocional de instalación por lanzamiento.</p>
+          <p>Antes de comenzar, evaluamos tu hogar o negocio y te entregamos un presupuesto final detallado.</p>
+          <p>Siempre conocerás el costo total antes de contratar, sin letras chicas ni sorpresas.</p>
+        </div>
         <a class="btn btn-wa" href="https://wa.me/56963365302?text=Hola%20Samadot%2C%20vi%20los%20precios%20y%20quiero%20cotizar.">Quiero cotizar</a>
       </div>
     </div>
@@ -1001,10 +1042,10 @@ footer.pie-pagina b i { color: var(--cobre-c); }
         <h2 id="t-trabajo">Cuatro pasos <em>y listo</em></h2>
       </header>
       <ol class="trabajo">
-        <li><p class="cuando">Hoy</p><h3>Nos escribes</h3><p>Cuéntanos qué te preocupa o qué te gustaría. Respondemos el mismo día hábil.</p></li>
-        <li><p class="cuando">En 3 días, la propuesta</p><h3>Conocemos tu casa</h3><p>Puede ser en persona o por videollamada, como te acomode. Si vamos a tu casa, el valor de la visita lo conversamos antes. En 3 días te mandamos una propuesta con precio cerrado.</p></li>
-        <li><p class="cuando">Un día</p><h3>Instalamos</h3><p>Dejamos todo funcionando y te enseñamos a usarlo.</p></li>
-        <li><p class="cuando">6 meses de garantía</p><h3>Te acompañamos</h3><p>Los cambios de configuración y el soporte son gratis durante la garantía. Y tus dudas por WhatsApp no tienen costo, ni durante ni después.</p></li>
+        <li><p class="cuando">Paso 1</p><h3>Nos escribes</h3><p>Cuéntanos qué te preocupa o qué te gustaría. Respondemos el mismo día hábil.</p></li>
+        <li><p class="cuando">Paso 2</p><h3>Conocemos tu casa</h3><p>Puede ser en persona o por videollamada, como te acomode. Si vamos a tu casa, el valor de la visita lo conversamos antes. En 3 días te mandamos una propuesta con precio cerrado.</p></li>
+        <li><p class="cuando">Paso 3</p><h3>Instalamos</h3><p>Dejamos todo funcionando y te enseñamos a usarlo.</p></li>
+        <li><p class="cuando">Paso 4</p><h3>Te acompañamos</h3><p>Los cambios de configuración y el soporte son gratis durante los 6 meses de garantía. Y tus dudas por WhatsApp no tienen costo, ni durante ni después.</p></li>
       </ol>
     </div>
   </section>
@@ -1019,8 +1060,6 @@ footer.pie-pagina b i { color: var(--cobre-c); }
         </div>
         <div class="respaldo-txt">
           <h2 id="t-respaldo">Instalador SONOFF, <em>nivel Bronce</em></h2>
-          <p>Samadot figura en el directorio oficial de instaladores de SONOFF con el nivel <b>Bronce</b> y como empresa verificada. Además, aprobó los cursos <b>Bronze</b> y <b>Silver</b> de su academia (01-10-2026).</p>
-          <p class="respaldo-nota">El nivel de instalador otorgado hoy es Bronce; los cursos aprobados son una formación aparte. Samadot es un instalador independiente: no es una oficina ni un representante de SONOFF.</p>
           <a class="btn btn-linea" href="https://planner.sonoff.tech/find-installer" target="_blank" rel="noopener">Ver en el directorio oficial</a>
         </div>
       </div>
@@ -1413,7 +1452,6 @@ footer.pie-pagina b i { color: var(--cobre-c); }
       </div>
       <ul class="contacto">
         <li>Lunes a sábado, 9:00 a 20:00</li>
-        <li><a href="mailto:samadotchile@gmail.com">samadotchile@gmail.com</a></li>
         <li><a href="https://www.instagram.com/samadotchile/">@samadotchile</a></li>
       </ul>
     </div>
