@@ -836,6 +836,49 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   .trabajo li { grid-template-columns: 1fr; }
 }
 
+/* ===================== MÁS PROFESIONAL · borrador 14-12-2026 ===================== */
+/* portada: la casa al anochecer, con el bucle de las luces; sin el círculo naranjo de fondo */
+.portada figure::before { content: none; }
+.portada .foto { position: relative; z-index: 1; border-radius: 10px; overflow: hidden; background: #1B2436;
+  box-shadow: 0 44px 80px -46px rgba(16,24,38,.65), 0 2px 6px rgba(16,24,38,.08); }
+.portada .foto img { border-radius: 0; box-shadow: none; }
+@media (min-width: 920px) { .portada .wrap { align-items: center; } }   /* la foto entera en la primera pantalla */
+.portada .foto video { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.portada .foto video.listo { opacity: 1; }
+@media (max-width: 919px) {
+  /* celular: cuadrada y tomada desde abajo, para que entren el farol, las ventanas y el perro completo */
+  .portada .foto img, .portada .foto video { aspect-ratio: 1 / 1 !important; object-position: 50% 100% !important; }
+}
+/* la bajada: la primera frase manda; las otras dos, como puntos con un visto */
+.portada .bajada p:first-child { font-size: clamp(19px, 1.6vw, 22px); color: var(--tinta); }
+.portada .bajada p + p, .sin-mensualidad { position: relative; padding-left: 32px; }
+.portada .bajada p + p { font-size: 17.5px; }
+.portada .bajada p + p::before, .sin-mensualidad::before {
+  content: ""; position: absolute; left: 0; top: .18em; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--salvia) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+.sin-mensualidad { color: var(--tinta); }
+
+/* negocios: una foto real del tipo de local, bajo el botón */
+.foto-negocio { margin: 36px 0 0; }
+.foto-negocio img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 30px 60px -36px rgba(0,0,0,.75); }
+@media (min-width: 1000px) { .negocio .lado { position: static; } }   /* con la foto, la columna ya no cabe fija */
+
+/* qué instalamos: cada tarjeta con su foto */
+.equipo { overflow: hidden; }
+.equipos { row-gap: 28px; }
+.equipo .foto-eq { margin: -24px -24px 8px; }
+.equipo .foto-eq img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 719px) {
+  /* celular: foto chica al lado del título, para no alargar la página */
+  .equipos { row-gap: 16px; }
+  .equipo { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; align-items: center; }
+  .equipo .foto-eq { margin: 0; }
+  .equipo .foto-eq img { aspect-ratio: 1 / 1; border-radius: 8px; }
+  .equipo > h3 { grid-column: 2; margin-bottom: 0; font-size: 26px; }
+  .equipo > p, .equipo > details { grid-column: 1 / -1; }
+}
+
 </style>
 </head>
 <body>
@@ -913,11 +956,15 @@ footer.pie-pagina b i { color: var(--cobre-c); }
         </ul>
       </div>
       <figure>
-        <picture>
-          <source type="image/webp" srcset="img/casa-perro-45-600.webp 600w, img/casa-perro-45-960.webp 960w" sizes="(min-width: 920px) 490px, calc(100vw - 40px)">
-          <img src="img/casa-perro-45.jpg" width="960" height="1200" alt="Fachada de una casa de un piso con techo de tejas al atardecer; un perro beagle sentado en la entrada del antejardín." fetchpriority="high">
-        </picture>
-        
+        <div class="foto">
+          <picture>
+            <source type="image/webp" srcset="img/portada-anochecer-600.webp 600w, img/portada-anochecer-895.webp 895w" sizes="(min-width: 920px) 490px, calc(100vw - 40px)">
+            <img src="img/portada-anochecer.jpg" width="895" height="1120" alt="Casa de campo de un piso con techo de tejas al anochecer: el farol de la entrada y las ventanas encendidos, y un beagle sentado en el patio." fetchpriority="high">
+          </picture>
+          <!-- bucle: las luces se encienden de a una. Se carga después de la página y no en «menos movimiento» -->
+          <video class="bucle" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="960" height="1200" data-src="video/portada-bucle.mp4"></video>
+        </div>
+
 <div class="tel chico" role="img" aria-label="Ejemplo del Panel Samadot en el celular: la luz de la entrada encendida, la puerta principal cerrada, sin fuga de agua y la bodega a 18 grados.">
   <div class="pant">
     <div class="p-cab"><b>Casa</b><span class="p-ok"><i></i>Todo en orden</span></div>
@@ -1236,6 +1283,12 @@ footer.pie-pagina b i { color: var(--cobre-c); }
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3Z"/></svg>
             Cotizar para mi negocio
           </a>
+          <figure class="foto-negocio">
+            <picture>
+              <source type="image/webp" srcset="img/foto-almacen-480.webp 480w, img/foto-almacen-800.webp 800w" sizes="(min-width: 1000px) 440px, calc(100vw - 40px)">
+              <img src="img/foto-almacen-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Almacén de barrio cerrado de noche: la cortina abajo y solo la vitrina iluminada.">
+            </picture>
+          </figure>
         </div>
         <div>
           <ol class="casos">
@@ -1345,6 +1398,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
 
       <div class="equipos">
         <article class="equipo">
+          <figure class="foto-eq"><picture><source type="image/webp" srcset="img/foto-luces-480.webp 480w, img/foto-luces-800.webp 800w" sizes="(min-width: 720px) 560px, 96px"><img src="img/foto-luces-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Living de una casa de campo al atardecer con las lámparas encendidas y el beagle durmiendo en la alfombra."></picture></figure>
           <h3>Luces que se prenden solas</h3>
           <p>Préndelas desde el celular o déjalas programadas: a una hora fija o cuando oscurece.</p>
           <details class="mas"><summary>¿Cómo funciona?</summary>
@@ -1352,6 +1406,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           </details>
         </article>
         <article class="equipo">
+          <figure class="foto-eq"><picture><source type="image/webp" srcset="img/foto-sensor-480.webp 480w, img/foto-sensor-800.webp 800w" sizes="(min-width: 720px) 560px, 96px"><img src="img/foto-sensor-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Sensor de puerta blanco de dos piezas en el marco de una puerta de madera; atrás, el beagle descansando."></picture></figure>
           <h3>Sensores que te avisan</h3>
           <p>Te llega un aviso al celular si se abre una puerta, hay movimiento, hay una fuga de agua o se corta la luz.</p>
           <details class="mas"><summary>¿Cómo funciona?</summary>
@@ -1359,6 +1414,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           </details>
         </article>
         <article class="equipo">
+          <figure class="foto-eq"><picture><source type="image/webp" srcset="img/foto-camara-480.webp 480w, img/foto-camara-800.webp 800w" sizes="(min-width: 720px) 560px, 96px"><img src="img/foto-camara-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Living de un departamento con una cámara pequeña en un estante y el beagle en el sofá."></picture></figure>
           <h3>Cámaras sin pagar todos los meses</h3>
           <p>Mira tu casa en vivo desde el celular y, si quieres, deja grabado lo que pasa.</p>
           <details class="mas"><summary>¿Cómo funciona?</summary>
@@ -1367,6 +1423,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           </details>
         </article>
         <article class="equipo">
+          <figure class="foto-eq"><picture><source type="image/webp" srcset="img/foto-app-480.webp 480w, img/foto-app-800.webp 800w" sizes="(min-width: 720px) 560px, 96px"><img src="img/foto-app-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Una mujer sonríe mientras mira su celular junto a una ventana."></picture></figure>
           <h3>Todo en una sola aplicación</h3>
           <p>Luces, sensores y cámaras juntos en tu celular: el Panel Samadot.</p>
           <details class="mas"><summary>¿Qué tiene de distinto?</summary>
@@ -1585,6 +1642,36 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   }, { passive: true, once: true });
 
   pintar();
+})();
+</script>
+<script>
+/* portada: el bucle de las luces (14-12). Se carga cuando la página ya terminó de cargar, para no atrasar
+   la foto; parte en el segundo 4 (todas las luces encendidas = igual que la foto), así el cambio no se nota.
+   Con «menos movimiento» o «ahorro de datos» queda solo la foto. */
+(function () {
+  var v = document.querySelector('.portada video.bucle');
+  if (!v) return;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ahorro = navigator.connection && navigator.connection.saveData;
+  if (quieto || ahorro) return;
+  function partir() {
+    v.preload = 'auto';
+    v.src = v.getAttribute('data-src');
+    v.addEventListener('loadedmetadata', function () { v.currentTime = 4; }, { once: true });
+    v.addEventListener('seeked', function () {
+      v.addEventListener('playing', function () { v.classList.add('listo'); }, { once: true });
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }, { once: true });
+    v.load();
+  }
+  if (document.readyState === 'complete') setTimeout(partir, 300);
+  else addEventListener('load', function () { setTimeout(partir, 300); });
+  if ('IntersectionObserver' in window) {   // fuera de la pantalla, en pausa
+    new IntersectionObserver(function (e) {
+      if (!v.classList.contains('listo')) return;
+      if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    }).observe(v);
+  }
 })();
 </script>
 <script type="application/ld+json">
