@@ -297,6 +297,20 @@ h1, h2, h3 {
 .play-grande[hidden] { display: none; }
 .avance { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(237, 230, 218, 0.16); }
 .avance span { display: block; height: 100%; background: var(--cobre-c); transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s linear; }
+/* bajo el video: verlo desde el principio con sonido (14-12); con sonido, el mismo botón silencia */
+.con-sonido {
+  position: relative;            /* encima de la luz de fondo */
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 52px; margin-top: 14px; padding: 0 18px;
+  border: 0; border-radius: 999px;
+  background: var(--crema-osc); color: var(--tinta);
+  font: 600 17px/1.1 var(--sans);
+  cursor: pointer;
+}
+.con-sonido svg { width: 22px; height: 22px; flex: none; color: var(--cobre); }
+.con-sonido.silenciar { background: transparent; color: var(--crema-osc); box-shadow: inset 0 0 0 1.5px rgba(237, 230, 218, 0.45); }
+.con-sonido.silenciar svg { color: currentColor; }
+.con-sonido[hidden] { display: none; }
 @media (min-width: 900px) {
   .escenario .wrap {
     grid-template-columns: auto 1fr;
@@ -806,7 +820,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   .panel .panel-pts { order: 5; }
   .panel .panel-txt > .btn { order: 6; justify-self: start; }
   .wa-flota { transition: background-color .2s, transform .2s, opacity .2s, visibility .2s; }
-  .wa-flota.junto-al-sim { opacity: 0; visibility: hidden; transform: translateY(12px); }
+  .wa-flota.junto-al-sim, .wa-flota.junto-al-video { opacity: 0; visibility: hidden; transform: translateY(12px); }
 }
 
 /* retoques 13-12 (revisión de Hugo en el celular) */
@@ -1257,6 +1271,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
           <button class="play-grande" type="button" hidden></button>
           <div class="avance" aria-hidden="true" hidden><span></span></div>
         </div>
+        <button class="con-sonido" type="button" hidden></button>
       </div>
 
       <div class="esc-resto">
@@ -1572,7 +1587,8 @@ footer.pie-pagina b i { color: var(--cobre-c); }
 // Video «Un día»: parte solo y sin sonido cuando queda a la vista, y se pausa
 // al salir. Sin sonido porque los navegadores no dejan partir solo un video con
 // sonido; trae los subtítulos pegados, así que se entiende igual.
-// Sin botones de sonido ni de pausa; tocar el video lo pausa y lo retoma.
+// Bajo el video, «Ver desde el inicio con sonido» lo vuelve al principio con la voz
+// (14-12: Hugo lo pidió); con sonido, el mismo botón silencia. Tocar el video lo pausa y lo retoma.
 // Con «reducir movimiento» o «ahorro de datos» no parte solo: queda «Ver el video».
 // Sin JavaScript quedan los controles normales del navegador.
 (function () {
@@ -1583,10 +1599,14 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   var grande = caja.querySelector('.play-grande');
   var avance = caja.querySelector('.avance');
   var linea = avance.querySelector('span');
+  var bSon = caja.querySelector('.con-sonido');
   function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var parlante = '<path fill="currentColor" d="M3.5 9.2h3.6L12 5.3v13.4l-4.9-3.9H3.5z"/>';
   var ico = {
     play: svg('<path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>'),
-    otra: svg('<path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+    otra: svg('<path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'),
+    sonido: svg(parlante + '<path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    mudo: svg(parlante + '<path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')
   };
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches ||
                !!(navigator.connection && navigator.connection.saveData);
@@ -1596,6 +1616,7 @@ footer.pie-pagina b i { color: var(--cobre-c); }
   v.muted = true;
   pantalla.classList.add('con-js');
   avance.hidden = false;
+  bSon.hidden = false;
 
   function reproducir() {
     var p = v.play();
@@ -1607,6 +1628,8 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     grande.innerHTML = v.ended ? ico.otra + 'Ver de nuevo'
       : empezado ? ico.play + 'Seguir viendo'
       : ico.play + 'Ver el video <span style="font-weight:400">· 1:25</span>';
+    bSon.classList.toggle('silenciar', !v.muted);
+    bSon.innerHTML = v.muted ? ico.sonido + 'Ver desde el inicio con sonido' : ico.mudo + 'Silenciar';
   }
   function alternar() {
     if (v.paused) { pausadoAMano = false; if (v.ended) v.currentTime = 0; reproducir(); }
@@ -1618,6 +1641,16 @@ footer.pie-pagina b i { color: var(--cobre-c); }
     if (v.duration) linea.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
   });
   v.addEventListener('click', alternar);
+  bSon.addEventListener('click', function () {
+    if (v.muted) { pausadoAMano = false; v.currentTime = 0; v.muted = false; reproducir(); }   // lo pidió: el navegador lo deja
+    else v.muted = true;
+  });
+  // celular y tablet: mientras ese botón está a la vista, el de WhatsApp se esconde para no taparlo (igual que en el simulador)
+  function vigilarFlota() {
+    var flota = document.querySelector('.wa-flota');
+    if (flota) new IntersectionObserver(function (e) { flota.classList.toggle('junto-al-video', e[0].isIntersecting); }).observe(bSon);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilarFlota); else vigilarFlota();
   grande.addEventListener('click', function () {
     pausadoAMano = false;
     if (v.ended) v.currentTime = 0;
