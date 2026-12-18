@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo: Portal de vacaciones y horas extra</title>
+<script src="chart.umd.min.js"></script>
+<style>
+:root{--bg:#101416;--panel:#182024;--panel2:#1f282c;--line:#2c373c;--txt:#dde3e0;--mut:#8f9c99;--acc:#c89344;--acc2:#5191c5;--ok:#71ad72;--bad:#d27271;--warn:#ceac64}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:70px}
+header{max-width:1180px;margin:0 auto;padding:20px 24px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#aa732b);display:grid;place-items:center;font-weight:800;color:#111}
+h1{font-size:1.1rem}.sub{color:var(--mut);font-size:.82rem}
+.roles{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.roles button{background:none;border:0;color:var(--mut);padding:8px 14px;border-radius:9px;cursor:pointer;font-size:.86rem;font-weight:600}
+.roles button.on{background:var(--acc);color:#111}
+main{max-width:1180px;margin:0 auto;padding:8px 24px 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:.98rem;margin-bottom:2px}.hint{font-size:.78rem;color:var(--mut);margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.row3{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}
+.k .l{font-size:.74rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.k .v{font-size:1.8rem;font-weight:700;margin-top:4px}.k .n{font-size:.78rem;color:var(--mut)}
+label{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:.9rem;font-family:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--acc);color:#111;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:.88rem;text-decoration:none;display:inline-block}
+.btn.s{background:var(--panel2);color:var(--txt);border:1px solid var(--line);padding:7px 11px;font-size:.78rem}
+.btn.g{background:rgba(113,173,114,.18);color:var(--ok);padding:7px 11px;font-size:.78rem}
+.btn.r{background:rgba(210,114,113,.18);color:var(--bad);padding:7px 11px;font-size:.78rem}
+.calc{margin:10px 0;padding:10px 12px;border-radius:9px;background:var(--panel2);font-size:.86rem;color:var(--mut)}
+.calc b{color:var(--txt)}.err{color:var(--bad)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.item .t{font-weight:600;font-size:.92rem}.item .d{font-size:.78rem;color:var(--mut)}
+.tag{padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.t-p{background:rgba(206,172,100,.15);color:var(--warn)}.t-a{background:rgba(113,173,114,.15);color:var(--ok)}.t-r{background:rgba(210,114,113,.15);color:var(--bad)}.t-x{background:rgba(143,156,153,.15);color:var(--mut)}.t-d{background:rgba(200,147,68,.18);color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--mut);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:.8rem;font-weight:600}
+.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.bar{height:7px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}
+.cv{position:relative;height:250px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.view{display:none}.view.on{display:block}
+.modal{position:fixed;inset:0;background:rgba(6,9,10,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}.modal.open{display:flex}
+.box{background:#fff;color:#1f2937;border-radius:12px;width:min(520px,100%);padding:26px;max-height:92vh;overflow:auto}
+.box h3{font-size:1.1rem;color:#0f3d22}.box .sub{color:#6b7774}.box table td{border-color:#e5e7eb;color:#1f2937}.box table td:first-child{color:#6b7774;width:45%}
+.box .x{float:right;background:none;border:0;font-size:1.4rem;cursor:pointer;color:#6b7774}
+.stamp{display:inline-block;margin-top:14px;border:2px solid #b45309;color:#b45309;padding:3px 10px;border-radius:6px;font-weight:800;font-size:.75rem;transform:rotate(-3deg)}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--acc);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:.86rem;opacity:0;pointer-events:none;transition:.25s;z-index:70}.toast.on{opacity:1}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(16,20,22,.96);border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:40;font-size:.8rem;color:var(--mut)}
+@media(max-width:900px){.row{grid-template-columns:repeat(2,1fr)}.row3{grid-template-columns:1fr}}
+@media(max-width:560px){main,header{padding-left:14px;padding-right:14px}.two{grid-template-columns:1fr}.foot{justify-content:center;text-align:center}.roles button{padding:8px 10px;font-size:.8rem}}
+@media(max-width:560px){body{padding-bottom:150px!important}}
+img.logo{background:none;border-radius:0;width:40px;height:40px;object-fit:contain}
+.dnav{flex-basis:100%;min-width:0;max-width:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.dnav span{align-self:center;color:var(--mut);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.dnav a{color:var(--mut);text-decoration:none;font-size:.8rem;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.dnav a:hover{color:var(--txt);border-color:var(--mut)}
+.dnav a[aria-current]{background:var(--panel2);color:var(--txt);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+@media(max-width:560px){.dnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.dnav a{white-space:nowrap}}
+#who{width:auto!important;display:inline-block;margin:0 2px;padding:3px 8px;font-size:.82rem;font-weight:700;color:var(--txt)}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Samadot" width="40" height="40"><div><h1>Distribuidora Samadot · Portal de Personas</h1><div class="sub">Vacaciones y horas extra · datos ficticios</div></div></div>
+  <div class="roles" id="roles" role="tablist" aria-label="Ver como">
+    <button data-r="col" class="on">Colaborador</button><button data-r="jef">Jefatura</button><button data-r="rrhh">RRHH</button>
+  </div>
+<nav class="dnav" aria-label="Demos"><span>Otras demos</span><a href="resumen-gerencial.html">Resumen gerencial</a><a href="ventas.html">Ventas</a><a href="personas.html" aria-current="page">Personas</a><a href="compras-y-pagos.html">Compras y pagos</a><a href="despachos.html">Despachos</a></nav>
+</header>
+<main>
+
+<!-- COLABORADOR (tres personas de ejemplo) -->
+<section class="view on" id="v-col">
+  <div class="sub" style="margin:4px 0 12px">Está viendo el portal como <select id="who" aria-label="Colaborador de ejemplo"><option>Camila Reyes</option><option>Diego Fuentes</option><option>Valentina Rojas</option></select> · <span id="whoCc">Bodega</span> · jefatura: Andrés Soto</div>
+  <div class="row">
+    <div class="card k"><div class="l">Días disponibles</div><div class="v" id="cDisp">–</div><div class="n" id="cDispN"></div><div class="bar"><i id="cBar"></i></div></div>
+    <div class="card k"><div class="l">Tomados este período</div><div class="v" id="cTom">–</div><div class="n">aprobados</div></div>
+    <div class="card k"><div class="l">En espera de aprobación</div><div class="v" id="cPen">–</div><div class="n">días comprometidos</div></div>
+    <div class="card k"><div class="l">Feriado progresivo</div><div class="v" id="cProg">–</div><div class="n">días extra por antigüedad</div></div>
+  </div>
+  <div class="row3">
+    <div class="card">
+      <h2>Solicitar vacaciones</h2><div class="hint">Los fines de semana y feriados no se descuentan.</div>
+      <div class="two"><div><label for="fd">Desde</label><input type="date" id="fd"></div><div><label for="fh">Hasta</label><input type="date" id="fh"></div></div>
+      <div class="two"><div><label for="ft">Tipo</label><select id="ft"><option value="1">Días completos</option><option value="0.5">Medio día</option></select></div>
+      <div><label for="fj">Jornada (medio día)</label><select id="fj"><option>Mañana</option><option>Tarde</option></select></div></div>
+      <label for="fc">Comentario (opcional)</label><textarea id="fc" rows="2" placeholder="Ej.: viaje familiar"></textarea>
+      <div class="calc" id="calc">Elija las fechas para ver cuántos días se descuentan.</div>
+      <button class="btn" id="send">Enviar solicitud a mi jefatura</button>
+    </div>
+    <div class="card"><h2>Mis solicitudes</h2><div class="hint">Se actualizan cuando su jefatura responde (pruebe cambiando a «Jefatura», arriba a la derecha).</div><div class="list" id="myList"></div></div>
+  </div>
+</section>
+
+<!-- JEFATURA -->
+<section class="view" id="v-jef">
+  <div class="sub" style="margin:4px 0 12px">Está viendo el portal como <b style="color:var(--txt)">Andrés Soto</b> · Jefe de Bodega y Despacho · solo ve a su equipo</div>
+  <div class="row">
+    <div class="card k"><div class="l">Vacaciones por responder</div><div class="v" id="jPen">–</div><div class="n">solicitudes</div></div>
+    <div class="card k"><div class="l">Días de horas extra por revisar</div><div class="v" id="jHe">–</div><div class="n">de mi equipo</div></div>
+    <div class="card k"><div class="l">Horas extra revisadas</div><div class="v" id="jHr">–</div><div class="n" id="jHm"></div></div>
+    <div class="card k"><div class="l">Ausentes próximos 30 días</div><div class="v" id="jAus">–</div><div class="n">personas</div></div>
+  </div>
+  <div class="card"><h2>Solicitudes de vacaciones de mi equipo</h2><div class="hint">Apruebe o rechace con un clic. El saldo de la persona se actualiza al instante.</div><div class="list" id="teamReq"></div></div>
+  <div class="card">
+    <h2>Revisión de horas extra</h2><div class="hint">Cada día muestra las marcas y lo que calcula el sistema. Puede aceptar, ajustar los minutos o marcar que no corresponde.</div>
+    <div class="tabs" id="heTabs"><button data-t="p" class="on">Por revisar</button><button data-t="r">Revisadas</button><button data-t="d">Con diferencias</button></div>
+    <div class="two" style="max-width:420px;margin-bottom:10px"><div><label for="heW">Trabajador</label><select id="heW"><option value="">Todos</option></select></div></div>
+    <div class="list" id="heList"></div>
+  </div>
+</section>
+
+<!-- RRHH -->
+<section class="view" id="v-rrhh">
+  <div class="sub" style="margin:4px 0 12px">Está viendo el portal como <b style="color:var(--txt)">Paula Núñez</b> · Recursos Humanos</div>
+  <div class="row">
+    <div class="card k"><div class="l">Solicitudes del mes</div><div class="v" id="rTot">–</div><div class="n" id="rTotN"></div></div>
+    <div class="card k"><div class="l">Pendientes de jefatura</div><div class="v" id="rPen">–</div><div class="n">sin respuesta</div></div>
+    <div class="card k"><div class="l">Horas extra aprobadas</div><div class="v" id="rHe">–</div><div class="n">horas del período</div></div>
+    <div class="card k"><div class="l">Diferencias jefe vs sistema</div><div class="v" id="rDif">–</div><div class="n">días a revisar</div></div>
+  </div>
+  <div class="row3">
+    <div class="card"><h2>Horas extra aprobadas por centro de costo</h2><div class="hint">Solo lo revisado por las jefaturas.</div><div class="cv"><canvas id="rChart"></canvas></div></div>
+    <div class="card"><h2>Todas las vacaciones</h2><div class="hint">Descarga el comprobante de las aprobadas.</div><div class="tw"><table><thead><tr><th>Persona</th><th>Período</th><th>Días</th><th>Estado</th><th></th></tr></thead><tbody id="rTb"></tbody></table></div></div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="mx" aria-label="Cerrar">×</button>
+  <h3>Comprobante de feriado legal</h3><div class="sub" id="mNo"></div>
+  <table style="margin-top:12px" id="mTb"></table>
+  <span class="stamp">DOCUMENTO FICTICIO</span></div></div>
+<div class="toast" id="toast"></div>
+<div class="foot"><span><a href="../index.html#demostraciones" style="color:inherit;font-weight:600;margin-right:14px">← Volver al portafolio</a>Demo interactiva: todos los números y nombres son ficticios.</span><a class="btn" data-cta href="#">¿Le gustaría algo así para su empresa? Conversemos</a></div>
+
+<script>
+const CTA_URL="https://wa.me/56984394228?text=Hola%20Hugo%2C%20vi%20la%20demo%20de%20personas%20y%20me%20gustar%C3%ADa%20algo%20as%C3%AD%20para%20mi%20empresa.";
+document.querySelectorAll("[data-cta]").forEach(a=>{a.href=CTA_URL;a.target="_blank";a.rel="noopener"});
+const $=id=>document.getElementById(id);
+const HOL=["2026-12-25","2027-01-01","2027-03-26","2027-05-01","2027-05-21"]; // feriados de Chile en el período
+const iso=d=>d.toISOString().slice(0,10);
+const parse=s=>new Date(s+"T12:00:00");
+const fm=s=>parse(s).toLocaleDateString("es-CL",{day:"2-digit",month:"short",year:"numeric"});
+function bdays(a,b){let n=0;for(let d=parse(a);d<=parse(b);d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6&&!HOL.includes(iso(d)))n++}return n}
+const nf=v=>Number(v).toLocaleString("es-CL");
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+
+/* ===== datos ===== */
+const PEOPLE={ "Camila Reyes":{base:15,cc:"Bodega"},"Diego Fuentes":{base:15,cc:"Despacho"},"Valentina Rojas":{base:20,cc:"Bodega"},"Tomás Araya":{base:15,cc:"Despacho"},"Isidora Pizarro":{base:18,cc:"Bodega"} };
+let seq=104;
+const reqs=[
+ {id:101,who:"Camila Reyes",from:"2027-01-18",to:"2027-01-22",days:5,st:"Aprobada",c:"",no:"C-2026-0412"},
+ {id:102,who:"Diego Fuentes",from:"2027-01-04",to:"2027-01-08",days:5,st:"Pendiente",c:"Viaje al sur"},
+ {id:103,who:"Valentina Rojas",from:"2027-02-01",to:"2027-02-12",days:10,st:"Pendiente",c:""}
+];
+const ccOf=n=>PEOPLE[n].cc;
+const HE=[
+ {id:1,who:"Diego Fuentes",date:"2026-12-09",marks:"08:57 – 20:05",calc:125,jefe:null},
+ {id:2,who:"Diego Fuentes",date:"2026-12-10",marks:"09:01 – 19:40",calc:100,jefe:null},
+ {id:3,who:"Tomás Araya",date:"2026-12-09",marks:"08:50 – 19:55",calc:115,jefe:null},
+ {id:4,who:"Isidora Pizarro",date:"2026-12-11",marks:"09:00 – 20:30",calc:150,jefe:null},
+ {id:5,who:"Camila Reyes",date:"2026-12-12",marks:"09:02 – 18:45",calc:45,jefe:null},
+ {id:6,who:"Valentina Rojas",date:"2026-12-14",marks:"08:55 – 19:20",calc:80,jefe:null},
+ {id:7,who:"Tomás Araya",date:"2026-12-15",marks:"09:03 – 21:00",calc:180,jefe:140},
+ {id:8,who:"Isidora Pizarro",date:"2026-12-15",marks:"09:00 – 19:30",calc:90,jefe:90}
+];
+const used={ "Camila Reyes":2.5,"Diego Fuentes":0,"Valentina Rojas":3,"Tomás Araya":6,"Isidora Pizarro":1 };
+function taken(n){return used[n]+reqs.filter(r=>r.who===n&&r.st==="Aprobada").reduce((s,r)=>s+r.days,0)}
+function pend(n){return reqs.filter(r=>r.who===n&&r.st==="Pendiente").reduce((s,r)=>s+r.days,0)}
+let ME="Camila Reyes";
+$("who").addEventListener("change",()=>{ME=$("who").value;$("whoCc").textContent=PEOPLE[ME].cc;$("fd").value=$("fh").value=$("fc").value="";calc();renderAll();toast("Ahora ve el portal como "+ME)});
+
+/* ===== roles ===== */
+document.querySelectorAll("#roles button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#roles button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.r));
+  renderAll();
+}));
+
+/* ===== colaboradora ===== */
+const today=new Date("2026-12-31T12:00:00");
+const minD=new Date(today);minD.setDate(minD.getDate()+1);
+$("fd").min=$("fh").min=iso(minD);
+function calc(){
+  const a=$("fd").value,b=$("fh").value,t=+$("ft").value;
+  const el=$("calc");el.className="calc";
+  if(!a||!b){el.textContent="Elija las fechas para ver cuántos días se descuentan.";return null}
+  if(b<a){el.innerHTML='<span class="err">La fecha final no puede ser anterior a la inicial.</span>';return null}
+  let d=bdays(a,b);if(t===0.5){if(a!==b){el.innerHTML='<span class="err">El medio día es para una sola fecha.</span>';return null}d=d?0.5:0}
+  if(d===0){el.innerHTML='<span class="err">Ese rango no tiene días hábiles.</span>';return null}
+  const free=PEOPLE[ME].base-taken(ME)-pend(ME);
+  const after=free-d;
+  el.innerHTML=`Se descuentan <b>${nf(d)} día${d===1?"":"s"}</b> hábiles. Saldo después: <b class="${after<0?"err":""}">${nf(after)} días</b>.`+(after<0?' <span class="err">No alcanza el saldo.</span>':"");
+  return after<0?null:d;
+}
+["fd","fh","ft"].forEach(i=>$(i).addEventListener("input",calc));
+$("ft").addEventListener("change",()=>{ $("fj").disabled=$("ft").value==="1" });$("fj").disabled=true;
+$("send").addEventListener("click",()=>{
+  const d=calc();if(d===null){toast("Revise las fechas y el saldo");return}
+  const c=$("fc").value.trim()+($("ft").value==="0.5"?" ("+$("fj").value+")":"");
+  reqs.unshift({id:seq++,who:ME,from:$("fd").value,to:$("fh").value,days:d,st:"Pendiente",c:c.trim()});
+  $("fd").value=$("fh").value=$("fc").value="";calc();renderAll();toast("Solicitud enviada a su jefatura");
+});
+const tagOf=s=>s==="Aprobada"?"t-a":s==="Rechazada"?"t-r":s==="Anulada"?"t-x":"t-p";
+function renderCol(){
+  const base=PEOPLE[ME].base,t=taken(ME),p=pend(ME);
+  $("cDisp").textContent=(base-t-p).toLocaleString("es-CL");$("cDispN").textContent=`de ${base} del período`;
+  $("cBar").style.width=Math.max(0,(base-t-p)/base*100)+"%";
+  $("cTom").textContent=nf(t);$("cProg").textContent=nf(base-15);$("cPen").textContent=nf(p);
+  const mine=reqs.filter(r=>r.who===ME);
+  $("myList").innerHTML=mine.length?mine.map(r=>`<div class="item"><div><div class="t">${fm(r.from)} → ${fm(r.to)} · ${nf(r.days)} día${r.days===1?"":"s"}</div><div class="d">${r.c||"Sin comentario"}</div></div><div style="display:flex;gap:8px;align-items:center"><span class="tag ${tagOf(r.st)}">${r.st}</span>${r.st==="Pendiente"?`<button class="btn s" data-an="${r.id}">Anular</button>`:""}${r.st==="Aprobada"?`<button class="btn s" data-vo="${r.id}">Comprobante</button>`:""}</div></div>`).join(""):'<div class="sub">Aún no tiene solicitudes.</div>';
+}
+$("myList").addEventListener("click",e=>{
+  const a=e.target.dataset.an,v=e.target.dataset.vo;
+  if(a){reqs.find(r=>r.id==a).st="Anulada";renderAll();toast("Solicitud anulada")}
+  if(v)voucher(+v);
+});
+
+/* ===== jefatura ===== */
+let heTab="p";
+const heWho=()=>$("heW").value;
+(function(){const w=$("heW");[...new Set(HE.map(h=>h.who))].sort().forEach(n=>{const o=document.createElement("option");o.value=o.textContent=n;w.appendChild(o)})})();
+$("heW").addEventListener("change",renderJef);
+$("heTabs").addEventListener("click",e=>{if(!e.target.dataset.t)return;heTab=e.target.dataset.t;document.querySelectorAll("#heTabs button").forEach(b=>b.classList.toggle("on",b===e.target));renderJef()});
+const teamPending=()=>reqs.filter(r=>r.st==="Pendiente");
+function renderJef(){
+  const tp=teamPending();$("jPen").textContent=tp.length;
+  $("jHe").textContent=HE.filter(h=>h.jefe===null).length;
+  const rev=HE.filter(h=>h.jefe!==null);$("jHr").textContent=rev.length;
+  $("jHm").textContent=nf(Math.round(rev.reduce((s,h)=>s+h.jefe,0)/60*10)/10)+" horas aprobadas";
+  {const h30=new Date(today);h30.setDate(h30.getDate()+30);$("jAus").textContent=reqs.filter(r=>r.st==="Aprobada"&&r.from<=iso(h30)&&r.to>=iso(today)).length;}
+  $("teamReq").innerHTML=tp.length?tp.map(r=>`<div class="item"><div><div class="t">${r.who} · ${fm(r.from)} → ${fm(r.to)} · ${nf(r.days)} día${r.days===1?"":"s"}</div><div class="d">Saldo actual: ${nf(PEOPLE[r.who].base-taken(r.who)-pend(r.who)+r.days)} días${r.c?" · "+r.c:""}</div></div><div style="display:flex;gap:8px"><button class="btn g" data-ok="${r.id}">Aprobar</button><button class="btn r" data-no="${r.id}">Rechazar</button></div></div>`).join(""):'<div class="sub">No hay solicitudes por responder.</div>';
+  const f=h=>(!heWho()||h.who===heWho())&&(heTab==="p"?h.jefe===null:heTab==="r"?h.jefe!==null:(h.jefe!==null&&h.jefe!==h.calc));
+  const rows=HE.filter(f);
+  $("heList").innerHTML=rows.length?rows.map(h=>{
+    const diff=h.jefe!==null&&h.jefe!==h.calc;
+    return `<div class="item"><div><div class="t">${h.who} · ${fm(h.date)}</div><div class="d">Marcas: ${h.marks} · Sistema: <b style="color:var(--txt)">${h.calc} min</b>${h.jefe!==null?` · Jefatura: <b style="color:${diff?"var(--acc)":"var(--ok)"}">${h.jefe} min</b>`:""}</div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${h.jefe===null?`<button class="btn g" data-hok="${h.id}">Aceptar</button><input type="number" min="0" max="${h.calc}" placeholder="min" style="width:78px" id="adj${h.id}"><button class="btn s" data-hadj="${h.id}">Ajustar</button><button class="btn r" data-hno="${h.id}">No corresponde</button>`:`<span class="tag ${diff?"t-d":"t-a"}">${diff?"Con diferencia":"Revisada"}</span><button class="btn s" data-hre="${h.id}">Reabrir</button>`}</div></div>`}).join(""):'<div class="sub">Nada en esta vista.</div>';
+}
+$("teamReq").addEventListener("click",e=>{
+  const ok=e.target.dataset.ok,no=e.target.dataset.no;
+  if(ok){const r=reqs.find(x=>x.id==ok);r.st="Aprobada";r.no="C-2026-"+String(413+(seq++%90)).padStart(4,"0");renderAll();toast("Aprobada · saldo actualizado")}
+  if(no){reqs.find(x=>x.id==no).st="Rechazada";renderAll();toast("Solicitud rechazada")}
+});
+$("heList").addEventListener("click",e=>{
+  const d=e.target.dataset;const get=id=>HE.find(h=>h.id==id);
+  if(d.hok)get(d.hok).jefe=get(d.hok).calc;
+  else if(d.hno)get(d.hno).jefe=0;
+  else if(d.hadj){const v=parseInt($("adj"+d.hadj).value,10);if(isNaN(v)||v<0||v>get(d.hadj).calc){toast("Ingrese minutos entre 0 y "+get(d.hadj).calc);return}get(d.hadj).jefe=v}
+  else if(d.hre)get(d.hre).jefe=null;
+  else return;
+  renderAll();toast("Revisión guardada");
+});
+
+/* ===== RRHH ===== */
+let rChart;
+function renderRrhh(){
+  $("rTot").textContent=reqs.length;{const na=reqs.filter(r=>r.st==="Aprobada").length;$("rTotN").textContent=na+(na===1?" aprobada":" aprobadas");}
+  $("rPen").textContent=teamPending().length;
+  const rev=HE.filter(h=>h.jefe!==null);
+  $("rHe").textContent=(Math.round(rev.reduce((s,h)=>s+h.jefe,0)/60*10)/10).toLocaleString("es-CL");
+  $("rDif").textContent=rev.filter(h=>h.jefe!==h.calc).length;
+  $("rTb").innerHTML=reqs.map(r=>`<tr><td>${r.who}</td><td>${fm(r.from)} → ${fm(r.to)}</td><td>${nf(r.days)}</td><td><span class="tag ${tagOf(r.st)}">${r.st}</span></td><td>${r.st==="Aprobada"?`<button class="btn s" data-vo="${r.id}">Comprobante</button>`:""}</td></tr>`).join("");
+  const ccs=["Bodega","Despacho"];
+  const data=ccs.map(c=>Math.round(rev.filter(h=>ccOf(h.who)===c).reduce((s,h)=>s+h.jefe,0)/60*10)/10);
+  if(!rChart)rChart=new Chart($("rChart"),{type:"bar",data:{labels:ccs,datasets:[{label:"Horas aprobadas",data,backgroundColor:["#c89344","#5191c5"],borderRadius:8}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:"#8f9c99"},grid:{color:"#2c373c"}},x:{ticks:{color:"#8f9c99"},grid:{display:false}}}}});
+  else{rChart.data.datasets[0].data=data;rChart.update()}
+}
+$("rTb").addEventListener("click",e=>{if(e.target.dataset.vo)voucher(+e.target.dataset.vo)});
+function voucher(id){
+  const r=reqs.find(x=>x.id===id);
+  $("mNo").textContent="N° "+(r.no||"C-2026-0412");
+  const left=PEOPLE[r.who].base-taken(r.who);
+  const rows=[["Colaborador",r.who],["Centro de costo",ccOf(r.who)],["Desde",fm(r.from)],["Hasta",fm(r.to)],["Días hábiles descontados",nf(r.days)],["Saldo después",nf(left)+" días"],["Aprobado por","Andrés Soto (jefatura)"]];
+  $("mTb").innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td></tr>`).join("");
+  $("modal").classList.add("open");
+}
+$("mx").addEventListener("click",()=>$("modal").classList.remove("open"));
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open")});
+
+function renderAll(){renderCol();renderJef();renderRrhh()}
+renderAll();
+</script>
+</body>
+</html>
